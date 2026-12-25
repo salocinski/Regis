@@ -2,3 +2,18 @@
 AGENTS.md
 GEMINI.md
 CLAUDE.md
+
+# Sauvegardes du tableau
+*.bak
+
+# Compilation .NET
+bin/
+obj/
+
+# Secrets, certificats et clés : ne jamais publier (dépôt public)
+.env
+.env.*
+*.pfx
+*.p12
+*.pem
+*.key

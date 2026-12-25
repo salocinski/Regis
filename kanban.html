@@ -300,38 +300,334 @@ main.wrap { padding-block: 20px 48px; display: grid; gap: 18px; }
     {
       "num": 1,
       "title": "Definir la vision du projet",
-      "status": "todo",
+      "status": "done",
       "prio": "P1",
       "kind": "tache",
       "milestone": "M0",
       "epic": "cadrage",
       "size": "S",
       "deps": [],
-      "note": "Contexte : douleur adresse, public, critere de reussite.\n\nCriteres d'acceptation :\n- [ ] Une phrase de vision ecrite\n- [ ] Le scope v1.0 tranche\n\nRisque : deriver vers un produit trop large - reduire M0."
+      "note": "Contexte : douleur adresse, public, critere de reussite.\n\nCriteres d'acceptation :\n- [ ] Une phrase de vision ecrite\n- [ ] Le scope v1.0 tranche\n\nRisque : deriver vers un produit trop large - reduire M0.\n\n[RESOLUTION 2026-12-25] Carte de base ATLAS close à la demande du propriétaire ; contenu reporté sur REG-008. Aucun code ni PR."
     },
     {
       "num": 2,
       "title": "Decouper la roadmap en milestones M0-M3",
-      "status": "todo",
+      "status": "done",
       "prio": "P1",
       "kind": "tache",
       "milestone": "M0",
       "epic": "cadrage",
       "size": "S",
-      "deps": ["REG-001"],
-      "note": "Contexte : M0 Cadrage, M1 Fondations, M2 Version 1.0, M3 Apres v1.0 - ajustable.\n\nCriteres d'acceptation :\n- [ ] Objectif et validation par milestone ecrits\n- [ ] Dependances des cartes cibles listees\n\nRisque : milestones trop larges - resserrer."
+      "deps": [
+        "REG-001"
+      ],
+      "note": "Contexte : M0 Cadrage, M1 Fondations, M2 Version 1.0, M3 Apres v1.0 - ajustable.\n\nCriteres d'acceptation :\n- [ ] Objectif et validation par milestone ecrits\n- [ ] Dependances des cartes cibles listees\n\nRisque : milestones trop larges - resserrer.\n\n[RESOLUTION 2026-12-25] Carte de base ATLAS close à la demande du propriétaire ; contenu reporté sur REG-008. Aucun code ni PR."
     },
     {
       "num": 3,
       "title": "Choisir la pile technique de depart",
-      "status": "backlog",
+      "status": "done",
       "prio": "P2",
       "kind": "decision",
       "milestone": "M0",
       "epic": "realisation",
       "size": "M",
-      "deps": ["REG-002"],
-      "note": "Contexte : stack, outils, contraintes machine - trancher vite, noter la raison.\n\nCriteres d'acceptation :\n- [ ] Decision ecrite dans le fichier de suivi\n- [ ] Les premiers chantiers M1 priorises\n\nRisque : sur-ingenierie - plus simple qui marche."
+      "deps": [
+        "REG-002"
+      ],
+      "note": "Contexte : stack, outils, contraintes machine - trancher vite, noter la raison.\n\nCriteres d'acceptation :\n- [ ] Decision ecrite dans le fichier de suivi\n- [ ] Les premiers chantiers M1 priorises\n\nRisque : sur-ingenierie - plus simple qui marche.\n\n[RESOLUTION 2026-12-25] Carte de base ATLAS close à la demande du propriétaire ; contenu reporté sur REG-008. Aucun code ni PR."
+    },
+    {
+      "num": 4,
+      "title": "Agent local Windows et page de boutons sur le téléphone, accès protégé",
+      "note": "Stream Deck personnel sur un ancien téléphone. Critère : un toucher lance une application sur le PC ; un appareil non appairé est refusé. À confirmer par REG-003 : Node.js sans framework, une page web, Wi-Fi domestique en HTTPS, aucun service externe.\n\n[RESOLUTION 2026-12-25] Carte de base ATLAS close à la demande du propriétaire ; contenu reporté sur REG-008 et REG-009. Aucun code ni PR.",
+      "deps": [],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M1",
+      "prio": "P1",
+      "size": "M",
+      "status": "done",
+      "assigned_to": ""
+    },
+    {
+      "num": 5,
+      "title": "Actions des boutons : raccourcis clavier, volume, micro, média",
+      "note": "Après la carte d'agent local. Critère : chaque action agit sur le PC en moins d'une seconde.\n\n[RESOLUTION 2026-12-25] Carte de base ATLAS close à la demande du propriétaire ; contenu reporté sur REG-009 à REG-013. Aucun code ni PR.",
+      "deps": [],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M1",
+      "prio": "P1",
+      "size": "M",
+      "status": "done",
+      "assigned_to": ""
+    },
+    {
+      "num": 6,
+      "title": "Configurer boutons et pages par un fichier simple, sans éditeur visuel",
+      "note": "Après les actions. Critère : ajouter un bouton sans toucher au code.\n\n[RESOLUTION 2026-12-25] Carte de base ATLAS close à la demande du propriétaire ; contenu reporté sur REG-009. Aucun code ni PR.",
+      "deps": [],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M2",
+      "prio": "P2",
+      "size": "S",
+      "status": "done",
+      "assigned_to": ""
+    },
+    {
+      "num": 7,
+      "title": "Revue de sécurité et corrections",
+      "note": "Avant usage courant. Critère : le téléphone ne peut déclencher que les actions configurées ; aucun problème grave ouvert.\n\n[RESOLUTION 2026-12-25] Carte de base ATLAS close à la demande du propriétaire ; contenu reporté sur REG-008. Aucun code ni PR. La revue de sécurité n'a PAS été faite : exigence reportée sur REG-008.",
+      "deps": [],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M2",
+      "prio": "P1",
+      "size": "S",
+      "status": "done",
+      "assigned_to": ""
+    },
+    {
+      "num": 8,
+      "title": "Socle : agent C#, page web et appairage du téléphone",
+      "note": "[NOTE 2026-12-25 12:44] Regroupe REG-001, 002, 003, 004 et 007 (cadrage : docs/CADRAGE.md).\nVision : un « Stream Deck » personnel sur téléphone Android pour un PC Windows 10, usage du propriétaire seul.\nPile validée : page web + agent C# / .NET, Wi-Fi domestique, aucun service externe (remplace la piste Node.js de REG-004).\nRoadmap : socle, puis lot 1 (REG-009, 010), puis lot 2 (REG-011 à 013). Réussite V1 : lancer une application et gérer le volume.\nCritère : un appareil non appairé est refusé ; le téléphone ne déclenche que les actions configurées.\nAvant usage courant : revue de sécurité, aucun problème grave ouvert.\nÀ trancher : HTTP ou HTTPS (REG-004 proposait HTTPS).\n\n[NOTE 2026-12-25 12:45] Décision du propriétaire : HTTPS entre le téléphone et le PC (certificat à faire accepter au téléphone). Le point « à trancher HTTP/HTTPS » est clos.\n\n[NOTE 2026-12-25 12:54] jalon : M2 → M1\n\n[NOTE 2026-12-25 12:55] Jalon M1 (bloque le reste). Commencer par HTTPS et le certificat sur le téléphone. Inclut fichier de configuration (seul le PC le modifie), grille icône et libellé, canal en direct PC vers téléphone, retour visuel et vibration.\n\n[NOTE 2026-12-25 13:03] Initialisation du dépôt (hors code) : .gitignore, README, cadrage et tableau sur la branche chore/initialisation, commit signé, PR vers master.\n\n[NOTE 2026-12-25 13:05] [PR] https://github.com/salocinski/Regis/pull/1 — initialisation du dépôt (hors code). CI locale : aucun runner, étape sans objet (code 2). REG-008 reste à développer.",
+      "deps": [],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M1",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 9,
+      "title": "Lot 1 : catalogue et lancement d'applications (liste tirée du menu Démarrer)",
+      "note": "[NOTE 2026-12-25 12:44] Regroupe REG-004, 005 et 006.\nCritères : un toucher lance une application sur le PC en moins d'une seconde ; ajouter un bouton sans toucher au code (catalogue préétabli, liste du menu Démarrer ; un nouveau type d'action passe par une nouvelle version). Pas d'éditeur visuel de boutons.\nÀ trancher : raccourcis clavier libres (REG-005) dans le catalogue ; pages de boutons et fichier de configuration (REG-006).\n\n[NOTE 2026-12-25 12:54] jalon : M2 → M1\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008\n\n[NOTE 2026-12-25 12:55] Jalon M1. Lance une application, un fichier ou un site (http/https), déclaré dans le fichier de configuration (reprend REG-016). La liste du menu Démarrer passe en M3 (REG-022) ; le titre de cette carte est antérieur.",
+      "deps": [
+        "REG-008"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M1",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 10,
+      "title": "Lot 1 : mixeur audio par application",
+      "note": "[NOTE 2026-12-25 12:44] Issu de REG-005 (volume). Un curseur par application ayant une session audio. Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008",
+      "deps": [
+        "REG-008"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M2",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 11,
+      "title": "Lot 2 : couper le micro",
+      "note": "[NOTE 2026-12-25 12:44] Issu de REG-005 (micro). Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008",
+      "deps": [
+        "REG-008"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M2",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 12,
+      "title": "Lot 2 : contrôle de Spotify avec titre et pochette",
+      "note": "[NOTE 2026-12-25 12:44] Issu de REG-005 (média). Lecture, titre et pochette via les commandes multimédia de Windows, sans API Spotify. Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008",
+      "deps": [
+        "REG-008"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M2",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 13,
+      "title": "Lot 2 : capture d'écran",
+      "note": "[NOTE 2026-12-25 12:44] Issu de REG-005 (raccourci clavier). Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:55] dépendances : REG-008\n\n[NOTE 2026-12-25 12:55] Élargie : tous les raccourcis clavier envoyés par un bouton, dont la capture d'écran.",
+      "deps": [
+        "REG-008"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M2",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 14,
+      "title": "Lot 3 : macros",
+      "note": "Un bouton enchaîne plusieurs actions du catalogue. À trancher : composition par page de réglages sur le PC (recommandé), fichier ou nouvelle version.\n\n[NOTE 2026-12-25 12:54] jalon : M2 → M3\n\n[NOTE 2026-12-25 12:55] dépendances : REG-009",
+      "deps": [
+        "REG-009"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M3",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 15,
+      "title": "Lot 3 : bascule casque/enceintes",
+      "note": "Changer le périphérique de sortie audio de Windows depuis un bouton.\n\n[NOTE 2026-12-25 12:54] jalon : M2 → M3\n\n[NOTE 2026-12-25 12:55] dépendances : REG-008",
+      "deps": [
+        "REG-008"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M3",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 16,
+      "title": "Lot 3 : ouvrir un site web",
+      "note": "Adresses http/https uniquement. À trancher : saisie par page de réglages sur le PC (recommandé), fichier ou nouvelle version.\n\n[RESOLUTION 2026-12-25] Fusionnée dans REG-009 à la demande du propriétaire. Aucun code ni PR.",
+      "deps": [],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M2",
+      "prio": "P2",
+      "size": "M",
+      "status": "done",
+      "assigned_to": ""
+    },
+    {
+      "num": 17,
+      "title": "Revue de sécurité avant usage courant",
+      "note": "Après les trois lots. Reprend REG-007 : appairage, HTTPS, seules les actions configurées sont déclenchables ; aucun problème grave ouvert.\n\n[NOTE 2026-12-25 12:55] dépendances : REG-009, REG-010, REG-011, REG-012, REG-013\n\n[NOTE 2026-12-25 12:55] Fin de M2, avant la version 1.0 (et non après les macros).",
+      "deps": [
+        "REG-009",
+        "REG-010",
+        "REG-011",
+        "REG-012",
+        "REG-013"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M2",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 18,
+      "title": "M3 : pages avec balayage",
+      "note": "[NOTE 2026-12-25 12:55] dépendances : REG-008",
+      "deps": [
+        "REG-008"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M3",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 19,
+      "title": "M3 : écran allumé et horloge au repos",
+      "note": "[NOTE 2026-12-25 12:55] dépendances : REG-008",
+      "deps": [
+        "REG-008"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M3",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 20,
+      "title": "M3 : thèmes et couleurs par bouton",
+      "note": "[NOTE 2026-12-25 12:55] dépendances : REG-008",
+      "deps": [
+        "REG-008"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M3",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 21,
+      "title": "M3 : changement de page selon l'application active",
+      "note": "[NOTE 2026-12-25 12:55] dépendances : REG-018",
+      "deps": [
+        "REG-018"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M3",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 22,
+      "title": "M3 : éditeur visuel et liste des applications du menu Démarrer",
+      "note": "[NOTE 2026-12-25 12:55] dépendances : REG-018",
+      "deps": [
+        "REG-018"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M3",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
+    },
+    {
+      "num": 23,
+      "title": "M3 : utilisation du CPU et du GPU en pourcentage",
+      "note": "[NOTE 2026-12-25 12:55] dépendances : REG-008\n\n[NOTE 2026-12-25 12:56] Ajout demandé par le propriétaire : afficher aussi le pourcentage d'utilisation de la RAM, avec le CPU et le GPU. Températures toujours reportées.",
+      "deps": [
+        "REG-008"
+      ],
+      "epic": "realisation",
+      "kind": "tache",
+      "milestone": "M3",
+      "prio": "P2",
+      "size": "M",
+      "status": "todo",
+      "assigned_to": ""
     }
   ]
 }
