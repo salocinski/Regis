@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Net;
 using System.Net.Http.Json;
 using System.Security.Cryptography.X509Certificates;
@@ -202,6 +203,57 @@ public sealed class AgentTests : IDisposable
 
         File.WriteAllText(boutons.Chemin, """{ "boutons": [ { "id": "f", "libelle": "F", "cible": "C:/dossier/fichier.txt" }, ] }""");
         Assert.Equal("C:/dossier/fichier.txt", Assert.Single(boutons.Lire()).Cible);
+    }
+
+    [Fact]
+    public void Un_fichier_avec_espaces_et_variable_d_environnement_est_prepare()
+    {
+        // Variable propre au test, pour ne dépendre d'aucun chemin de la machine.
+        Environment.SetEnvironmentVariable("REGIS_TEST", _dossier);
+        var info = Boutons.Preparer(new("f", "F", "%REGIS_TEST%/Mes notes/liste du jour.txt", Arguments: "--a \"b c\""));
+
+        Assert.Equal(_dossier + "/Mes notes/liste du jour.txt", info.FileName);
+        Assert.Equal(Path.Combine(_dossier, "Mes notes"), info.WorkingDirectory);
+        Assert.Equal("--a \"b c\"", info.Arguments);
+        Assert.True(info.UseShellExecute);
+    }
+
+    [Theory]
+    [InlineData("https://example.org/page?q=a%20b")]
+    [InlineData("notepad.exe")]
+    public void Un_site_ou_un_programme_du_path_est_prepare_tel_quel(string cible)
+    {
+        var info = Boutons.Preparer(new("s", "S", cible));
+
+        Assert.Equal(cible, info.FileName);
+        Assert.Equal("", info.WorkingDirectory);
+        Assert.Equal("", info.Arguments);
+        Assert.True(info.UseShellExecute);
+    }
+
+    [Fact]
+    public void Une_cible_introuvable_leve_une_erreur()
+    {
+        // Le fichier n'existe pas : rien ne démarre.
+        var cible = Path.Combine(_dossier, "absent", "rien.exe");
+
+        Assert.Throws<Win32Exception>(() => Boutons.Lancer(new("x", "X", cible)));
+    }
+
+    [Fact]
+    public async Task Un_lancement_en_echec_ne_revele_pas_la_cible()
+    {
+        using var fabrique = _fabrique.WithWebHostBuilder(b => b.ConfigureTestServices(s =>
+            s.AddSingleton<Action<Bouton>>(x => throw new InvalidOperationException(x.Cible))));
+        var client = fabrique.CreateClient(new() { BaseAddress = new Uri(Origine) });
+        client.DefaultRequestHeaders.Add("Origin", Origine);
+        var code = fabrique.Services.GetRequiredService<Appairage>().OuvrirCode();
+        await Appairer(client, code);
+
+        var reponse = await client.PostAsync("/api/actions/test", null);
+
+        Assert.Equal(HttpStatusCode.InternalServerError, reponse.StatusCode);
+        Assert.DoesNotContain("programme-secret", await reponse.Content.ReadAsStringAsync());
     }
 
     [Fact]

@@ -73,12 +73,18 @@ public sealed class Boutons(string dossier)
 
     public static void Lancer(Bouton bouton)
     {
+        using var _ = Process.Start(Preparer(bouton));
+    }
+
+    /// <summary>Séparé du lancement pour être testé sans rien démarrer.</summary>
+    public static ProcessStartInfo Preparer(Bouton bouton)
+    {
         var cible = Environment.ExpandEnvironmentVariables(bouton.Cible);
-        using var _ = Process.Start(new ProcessStartInfo(cible)
+        return new ProcessStartInfo(cible)
         {
             UseShellExecute = true,
             Arguments = bouton.Arguments ?? "",
             WorkingDirectory = Path.IsPathFullyQualified(cible) ? Path.GetDirectoryName(cible) ?? "" : "",
-        });
+        };
     }
 }
