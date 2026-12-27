@@ -21,6 +21,7 @@ builder.Services.AddSingleton(sp => new Appairage(dossier, sp.GetRequiredService
 builder.Services.AddSingleton(new Boutons(dossier));
 builder.Services.AddSingleton<Action<Bouton>>(Boutons.Lancer);
 builder.Services.AddSingleton<IMicro, MicroWindows>();
+builder.Services.AddSingleton<Clavier.Envoi>(Clavier.EnvoyerWindows);
 // Exécuté seulement au démarrage de Kestrel (pas par le serveur de test).
 builder.WebHost.ConfigureKestrel(k =>
 {
@@ -107,14 +108,16 @@ app.MapGet("/api/boutons", () =>
 });
 
 // Le téléphone n'envoie qu'un identifiant : ni chemin, ni commande, ni URL.
-app.MapPost("/api/actions/{id}", (string id, Action<Bouton> lancer) =>
+app.MapPost("/api/actions/{id}", (string id, Action<Bouton> lancer, Clavier.Envoi clavier) =>
 {
     try
     {
         var bouton = boutons.Lire().FirstOrDefault(b => b.Id == id);
         if (bouton is null)
             return Results.NotFound();
-        if (bouton.Action == "micro")
+        if (bouton.Touches is { } touches)
+            Clavier.Envoyer(clavier, touches);
+        else if (bouton.Action == "micro")
             micro.Basculer();
         else
             lancer(bouton);
