@@ -86,10 +86,14 @@ Un `regis.json` déjà créé n'est pas modifié : ajouter soi-même ce bouton d
 
 Le bouton coupe ou réactive le micro par défaut de Windows et affiche son état en direct, même changé depuis Windows. Le « périphérique de communication par défaut », s'il est différent, n'est pas coupé.
 
+## Mixeur audio
+
+En haut de la page : le volume général et un curseur par application ayant une session audio sur la sortie par défaut de Windows (les sessions d'un même programme partagent un curseur). La liste se met à jour chaque seconde. Sans périphérique de sortie, le panneau est masqué.
+
 ## Sécurité
 
 - Sans appairage, toute requête `/api` (actions, boutons, canal en direct) est refusée. Restent publics : la page et le certificat de l'autorité (sans clé).
-- Le téléphone n'envoie qu'un identifiant de bouton et ne reçoit jamais les cibles.
+- Le téléphone n'envoie qu'un identifiant de bouton (ou, pour le mixeur, un identifiant d'application et un volume de 0 à 100) et ne reçoit jamais les cibles.
 - Les requêtes qui agissent doivent venir de la page de Regis (contrôle de l'origine, cookie `HttpOnly`, `Secure`, `SameSite=Strict`).
 - Une revue de sécurité reste à faire avant un usage courant (jalon M2). Ne pas exposer le port sur Internet.
 

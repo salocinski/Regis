@@ -127,6 +127,8 @@ app.MapPost("/api/actions/{id}", (string id, Action<Bouton> lancer) =>
     }
 });
 
+app.MapMixeur();
+
 // Canal en direct PC vers téléphone : prévient quand regis.json ou l'état du micro change.
 app.MapGet("/api/evenements", (HttpContext ctx) =>
 {
@@ -163,6 +165,10 @@ async IAsyncEnumerable<SseItem<string>> Suivre(string? jeton, [EnumeratorCancell
     }
 }
 
+// Ouvert avant le démarrage, pas dans ApplicationStarted : le serveur de test n'attend pas la fin de ce
+// rappel, qui remplacerait alors un code ouvert entre-temps.
+var code = args.Contains("--appairer") || !appairage.UnAppareilEstAppaire ? appairage.OuvrirCode() : null;
+
 app.Lifetime.ApplicationStarted.Register(() =>
 {
     var adresses = Certificats.AdressesLocales();
@@ -180,8 +186,8 @@ app.Lifetime.ApplicationStarted.Register(() =>
         Console.WriteLine($"Empreinte SHA-256 : {Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(ca)))}");
     }
 
-    if (args.Contains("--appairer") || !appairage.UnAppareilEstAppaire)
-        Console.WriteLine($"Code d'appairage (5 minutes, 5 essais) : {appairage.OuvrirCode()}");
+    if (code is not null)
+        Console.WriteLine($"Code d'appairage (5 minutes, 5 essais) : {code}");
     else
         Console.WriteLine("Un téléphone est appairé. Pour en appairer un autre : relancer avec --appairer.");
 });
