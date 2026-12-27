@@ -1,5 +1,5 @@
 {
-  "estimated_total": 23,
+  "estimated_total": 24,
   "tickets": [
     {
       "id": "REG-001",
@@ -60,17 +60,17 @@
     {
       "id": "REG-008",
       "title": "Socle : agent C#, page web et appairage du téléphone",
-      "description": "[NOTE 2026-12-25 12:44] Regroupe REG-001, 002, 003, 004 et 007 (cadrage : docs/CADRAGE.md).\nVision : un « Stream Deck » personnel sur téléphone Android pour un PC Windows 10, usage du propriétaire seul.\nPile validée : page web + agent C# / .NET, Wi-Fi domestique, aucun service externe (remplace la piste Node.js de REG-004).\nRoadmap : socle, puis lot 1 (REG-009, 010), puis lot 2 (REG-011 à 013). Réussite V1 : lancer une application et gérer le volume.\nCritère : un appareil non appairé est refusé ; le téléphone ne déclenche que les actions configurées.\nAvant usage courant : revue de sécurité, aucun problème grave ouvert.\nÀ trancher : HTTP ou HTTPS (REG-004 proposait HTTPS).\n\n[NOTE 2026-12-25 12:45] Décision du propriétaire : HTTPS entre le téléphone et le PC (certificat à faire accepter au téléphone). Le point « à trancher HTTP/HTTPS » est clos.\n\n[NOTE 2026-12-25 12:54] jalon : M2 → M1\n\n[NOTE 2026-12-25 12:55] Jalon M1 (bloque le reste). Commencer par HTTPS et le certificat sur le téléphone. Inclut fichier de configuration (seul le PC le modifie), grille icône et libellé, canal en direct PC vers téléphone, retour visuel et vibration.\n\n[NOTE 2026-12-25 13:03] Initialisation du dépôt (hors code) : .gitignore, README, cadrage et tableau sur la branche chore/initialisation, commit signé, PR vers master.\n\n[NOTE 2026-12-25 13:05] [PR] https://github.com/salocinski/Regis/pull/1 — initialisation du dépôt (hors code). CI locale : aucun runner, étape sans objet (code 2). REG-008 reste à développer.",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:42:24Z",
+      "description": "[NOTE 2026-12-25 12:44] Regroupe REG-001, 002, 003, 004 et 007 (cadrage : docs/CADRAGE.md).\nVision : un « Stream Deck » personnel sur téléphone Android pour un PC Windows 10, usage du propriétaire seul.\nPile validée : page web + agent C# / .NET, Wi-Fi domestique, aucun service externe (remplace la piste Node.js de REG-004).\nRoadmap : socle, puis lot 1 (REG-009, 010), puis lot 2 (REG-011 à 013). Réussite V1 : lancer une application et gérer le volume.\nCritère : un appareil non appairé est refusé ; le téléphone ne déclenche que les actions configurées.\nAvant usage courant : revue de sécurité, aucun problème grave ouvert.\nÀ trancher : HTTP ou HTTPS (REG-004 proposait HTTPS).\n\n[NOTE 2026-12-25 12:45] Décision du propriétaire : HTTPS entre le téléphone et le PC (certificat à faire accepter au téléphone). Le point « à trancher HTTP/HTTPS » est clos.\n\n[NOTE 2026-12-25 12:54] jalon : M2 → M1\n\n[NOTE 2026-12-25 12:55] Jalon M1 (bloque le reste). Commencer par HTTPS et le certificat sur le téléphone. Inclut fichier de configuration (seul le PC le modifie), grille icône et libellé, canal en direct PC vers téléphone, retour visuel et vibration.\n\n[NOTE 2026-12-25 13:03] Initialisation du dépôt (hors code) : .gitignore, README, cadrage et tableau sur la branche chore/initialisation, commit signé, PR vers master.\n\n[NOTE 2026-12-25 13:05] [PR] https://github.com/salocinski/Regis/pull/1 — initialisation du dépôt (hors code). CI locale : aucun runner, étape sans objet (code 2). REG-008 reste à développer.\n\n[NOTE 2026-12-26 23:37] [PR] 2026-12-25 https://github.com/salocinski/Regis/pull/2 (base jalon/M1) : socle développé (agent .NET 10 HTTPS, autorité locale, appairage, grille, SSE, lancement, README, CI). 23 tests verts en local ; CI GitHub « tests » verte ; CI locale : aucun runner (code 2). Essai réel en boucle locale réussi. Non vérifié : vrai téléphone, interface dans un navigateur, pare-feu / Wi-Fi.\n\n[RESOLUTION 2026-12-25] PR #2 fusionnée — Ajout - REG-008 : socle (agent C#, page web, appairage) (https://github.com/salocinski/Regis/pull/2). Intégrée dans la branche de jalon jalon/M1 ; merge vers master à la charge du propriétaire. Clôture automatique par le pilote après fusion.\n\n[NOTE 2026-12-27 11:00] [TEST 2026-12-27] Essai du propriétaire sur Pixel 8 en Wi-Fi : certificat, appairage et grille fonctionnels ; « tout est fonctionnel » pour les boutons. Validation M1 sur vrai téléphone faite.",
+      "state": "done",
+      "updated_at": "2026-12-26T04:37:44Z",
       "assignee": ""
     },
     {
       "id": "REG-009",
       "title": "Lot 1 : catalogue et lancement d'applications (liste tirée du menu Démarrer)",
-      "description": "[NOTE 2026-12-25 12:44] Regroupe REG-004, 005 et 006.\nCritères : un toucher lance une application sur le PC en moins d'une seconde ; ajouter un bouton sans toucher au code (catalogue préétabli, liste du menu Démarrer ; un nouveau type d'action passe par une nouvelle version). Pas d'éditeur visuel de boutons.\nÀ trancher : raccourcis clavier libres (REG-005) dans le catalogue ; pages de boutons et fichier de configuration (REG-006).\n\n[NOTE 2026-12-25 12:54] jalon : M2 → M1\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008\n\n[NOTE 2026-12-25 12:55] Jalon M1. Lance une application, un fichier ou un site (http/https), déclaré dans le fichier de configuration (reprend REG-016). La liste du menu Démarrer passe en M3 (REG-022) ; le titre de cette carte est antérieur.",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:42:25Z",
+      "description": "[NOTE 2026-12-25 12:44] Regroupe REG-004, 005 et 006.\nCritères : un toucher lance une application sur le PC en moins d'une seconde ; ajouter un bouton sans toucher au code (catalogue préétabli, liste du menu Démarrer ; un nouveau type d'action passe par une nouvelle version). Pas d'éditeur visuel de boutons.\nÀ trancher : raccourcis clavier libres (REG-005) dans le catalogue ; pages de boutons et fichier de configuration (REG-006).\n\n[NOTE 2026-12-25 12:54] jalon : M2 → M1\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008\n\n[NOTE 2026-12-25 12:55] Jalon M1. Lance une application, un fichier ou un site (http/https), déclaré dans le fichier de configuration (reprend REG-016). La liste du menu Démarrer passe en M3 (REG-022) ; le titre de cette carte est antérieur.\n\n[RESOLUTION 2026-12-26] PR #3 fusionnée — Test - REG-009 : lancement d'une application, d'un fichier ou d'un site (https://github.com/salocinski/Regis/pull/3). Intégrée dans la branche de jalon jalon/M1 ; merge vers master à la charge du propriétaire. Clôture automatique par le pilote après fusion.\n\n[NOTE 2026-12-26 12:27] [PR] 2026-12-26 https://github.com/salocinski/Regis/pull/3 (base jalon/M1, non fusionnée). Comportement déjà livré par REG-008 ; ajout des tests du lancement (chemin avec espaces et variable, arguments, site, cible introuvable, échec sans fuite de cible) et extraction de Boutons.Preparer sans changement de comportement. dotnet test Regis.slnx : 28/28 ; gh pr checks vert ; atlas-ci : code 2 (sans objet). Non vérifié : lancement réel et délai < 1 s depuis un téléphone.",
+      "state": "done",
+      "updated_at": "2026-12-26T17:27:49Z",
       "assignee": ""
     },
     {
@@ -183,6 +183,14 @@
       "description": "[NOTE 2026-12-25 12:55] dépendances : REG-008\n\n[NOTE 2026-12-25 12:56] Ajout demandé par le propriétaire : afficher aussi le pourcentage d'utilisation de la RAM, avec le CPU et le GPU. Températures toujours reportées.",
       "state": "todo",
       "updated_at": "2026-12-25T17:54:32Z",
+      "assignee": ""
+    },
+    {
+      "id": "REG-024",
+      "title": "Revue de sécurité intermédiaire du socle (M1)",
+      "description": "Demandée par le propriétaire le 2026-12-26. Lecture seule du code fusionné (jalon/M1, ee06ba6). Ne remplace pas REG-017 (revue finale, après les lots).\n\n[NOTE 2026-12-26 11:21] [REVUE 2026-12-26] Code fusionné jalon/M1 ee06ba6. Aucun problème grave ni moyen trouvé. 23/23 tests verts ; aucun paquet NuGet vulnérable connu ; sondes en boucle locale : accès sans appairage, sans origine ou d'origine étrangère refusés, serveur.pfx et appareil.txt non servis, pas de HTTP. Points faibles : ne pas lancer l'agent en administrateur (regis.json modifiable par la session) ; jeton sans expiration (révocation : supprimer appareil.txt) ; un appareil du réseau peut épuiser les 5 essais d'appairage ; serveur.pfx sans mot de passe (shortcut documenté) ; cookie partagé entre ports du même hôte ; actions CI épinglées par étiquette. Non vérifié : vrai téléphone, pare-feu réel. REG-017 (revue finale) reste à faire. Aucun code modifié.\n\n[NOTE 2026-12-26 14:18] [REVUE 2026-12-26, reprise] Complément après la PR #3 (REG-009) : seul changement sous src/, Boutons.Preparer séparé de Lancer, même comportement, aucune nouvelle entrée venant du téléphone. Conclusions inchangées. Revue terminée ; aucun code modifié, donc ni branche ni PR. À valider par le propriétaire.",
+      "state": "doing",
+      "updated_at": "2026-12-26T16:18:36Z",
       "assignee": ""
     }
   ]
