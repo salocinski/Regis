@@ -26,7 +26,8 @@ public sealed class AgentTests : IDisposable
         {
             b.UseSetting("dossier", _dossier);
             // Aucune application réelle n'est lancée.
-            b.ConfigureTestServices(s => s.AddSingleton<Action<Bouton>>(x => _lances.Add(x.Id)).AddSingleton<IMicro>(new MicroFactice()));
+            b.ConfigureTestServices(s => s.AddSingleton<Action<Bouton>>(x => _lances.Add(x.Id)).AddSingleton<IMicro>(new MicroFactice())
+                .AddSingleton<IMedia>(new MediaFactice()));
         });
     }
 

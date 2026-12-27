@@ -118,6 +118,10 @@ Le bouton coupe ou réactive le micro par défaut de Windows et affiche son éta
 
 En haut de la page : le volume général et un curseur par application ayant une session audio sur la sortie par défaut de Windows (les sessions d'un même programme partagent un curseur). La liste se met à jour chaque seconde. Sans périphérique de sortie, le panneau est masqué.
 
+## Spotify
+
+Sous la grille, la page affiche le titre, l'artiste et la pochette du morceau Spotify, avec les boutons précédent, lecture/pause et suivant. L'agent passe par les commandes multimédia de Windows : aucun compte, clé ni service externe, et rien à configurer. Seule l'application Spotify du PC est visée (pas le lecteur web dans un navigateur). Fermée, la page l'indique et grise les boutons.
+
 ## Sécurité
 
 - Sans appairage, toute requête `/api` (actions, boutons, canal en direct) est refusée. Restent publics : la page et le certificat de l'autorité (sans clé).

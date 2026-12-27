@@ -32,7 +32,8 @@ public sealed class MicroTests : IDisposable
         _fabrique = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
         {
             b.UseSetting("dossier", _dossier);
-            b.ConfigureTestServices(s => s.AddSingleton<IMicro>(_micro).AddSingleton<Action<Bouton>>(x => _lances.Add(x.Id)));
+            b.ConfigureTestServices(s => s.AddSingleton<IMicro>(_micro).AddSingleton<Action<Bouton>>(x => _lances.Add(x.Id))
+                .AddSingleton<IMedia>(new MediaFactice()));
         });
     }
 

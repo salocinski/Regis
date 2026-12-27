@@ -21,6 +21,7 @@ builder.Services.AddSingleton(sp => new Appairage(dossier, sp.GetRequiredService
 builder.Services.AddSingleton(new Boutons(dossier));
 builder.Services.AddSingleton<Action<Bouton>>(Boutons.Lancer);
 builder.Services.AddSingleton<IMicro, MicroWindows>();
+builder.Services.AddSingleton<IMedia, MediaWindows>();
 builder.Services.AddSingleton<Clavier.Envoi>(Clavier.EnvoyerWindows);
 // Exécuté seulement au démarrage de Kestrel (pas par le serveur de test).
 builder.WebHost.ConfigureKestrel(k =>
@@ -38,6 +39,7 @@ var app = builder.Build();
 var appairage = app.Services.GetRequiredService<Appairage>();
 var boutons = app.Services.GetRequiredService<Boutons>();
 var micro = app.Services.GetRequiredService<IMicro>();
+var media = app.Services.GetRequiredService<IMedia>();
 boutons.CreerExempleSiAbsent();
 const string Cookie = "__Host-regis";
 
@@ -131,8 +133,9 @@ app.MapPost("/api/actions/{id}", (string id, Action<Bouton> lancer, Clavier.Envo
 });
 
 app.MapMixeur();
+app.MapMedia();
 
-// Canal en direct PC vers téléphone : prévient quand regis.json ou l'état du micro change.
+// Canal en direct PC vers téléphone : prévient quand regis.json, l'état du micro ou Spotify change.
 app.MapGet("/api/evenements", (HttpContext ctx) =>
 {
     var jeton = ctx.Request.Cookies[Cookie];
@@ -144,6 +147,7 @@ async IAsyncEnumerable<SseItem<string>> Suivre(string? jeton, [EnumeratorCancell
     using var fin = CancellationTokenSource.CreateLinkedTokenSource(abandon, app.Lifetime.ApplicationStopping);
     DateTime? version = null;
     string? etatMicro = null;
+    string? etatMedia = null;
     // Revérifie le jeton à chaque tour : un appareil remplacé est coupé.
     while (!fin.IsCancellationRequested && appairage.Autorise(jeton))
     {
@@ -156,6 +160,9 @@ async IAsyncEnumerable<SseItem<string>> Suivre(string? jeton, [EnumeratorCancell
         else if (actuelle == version)
             yield return new("", "battement");
         (version, etatMicro) = (actuelle, etat);
+        var morceau = await RoutesMedia.Etat(media);
+        if (morceau != etatMedia)
+            yield return new(etatMedia = morceau, "media");
         try
         {
             // Moins d'une seconde, y compris pour un changement fait depuis Windows.

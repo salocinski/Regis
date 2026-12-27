@@ -17,6 +17,15 @@
   </form>
   <section id="mixeur" aria-label="Mixeur audio" hidden></section>
   <main id="grille"></main>
+  <section id="media" aria-label="Spotify" hidden>
+    <img id="pochette" alt="" hidden>
+    <p id="titre"></p>
+    <p id="artiste"></p>
+    <button type="button" data-media="precedent" aria-label="Morceau précédent">⏮</button>
+    <button type="button" data-media="lecture" aria-label="Lecture">▶</button>
+    <button type="button" data-media="suivant" aria-label="Morceau suivant">⏭</button>
+  </section>
+  <script src="media.js"></script>
   <script src="app.js"></script>
   <script src="mixeur.js"></script>
 </body>
