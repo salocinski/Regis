@@ -200,7 +200,7 @@ public sealed class AgentTests : IDisposable
     {
         var boutons = new Boutons(_dossier);
         File.WriteAllText(boutons.Chemin, Boutons.Exemple);
-        Assert.Equal(4, boutons.Lire().Count);
+        Assert.Equal(5, boutons.Lire().Count);
 
         File.WriteAllText(boutons.Chemin, """{ "boutons": [ { "id": "f", "libelle": "F", "cible": "C:/dossier/fichier.txt" }, ] }""");
         Assert.Equal("C:/dossier/fichier.txt", Assert.Single(boutons.Lire()).Cible);

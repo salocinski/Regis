@@ -3,8 +3,8 @@ using System.Text.Json;
 
 namespace Regis.Agent;
 
-/// <summary>Un bouton a soit une cible à lancer, soit une action intégrée.</summary>
-public sealed record Bouton(string Id, string Libelle, string? Cible = null, string? Icone = null, string? Arguments = null, string? Action = null);
+/// <summary>Un bouton a soit une cible à lancer, soit une action intégrée, soit un raccourci clavier.</summary>
+public sealed record Bouton(string Id, string Libelle, string? Cible = null, string? Icone = null, string? Arguments = null, string? Action = null, string? Touches = null);
 
 /// <summary>Lit regis.json. Aucune écriture hors création de l'exemple : seul le propriétaire modifie ce fichier.</summary>
 public sealed class Boutons(string dossier)
@@ -20,13 +20,15 @@ public sealed class Boutons(string dossier)
     public const string Exemple = """
         {
           // Boutons de Regis. Chaque bouton a soit "cible" (application, fichier ou site http/https),
-          // soit "action" (commande intégrée : "micro" coupe ou réactive le micro).
+          // soit "action" (commande intégrée : "micro" coupe ou réactive le micro),
+          // soit "touches" (raccourci clavier envoyé au PC, ex. "Ctrl+Alt+M").
           // Dans les chemins Windows, écrire / ou \\ (jamais un seul \).
           "boutons": [
             { "id": "bloc-notes", "libelle": "Bloc-notes", "icone": "📝", "cible": "notepad.exe" },
             { "id": "calculatrice", "libelle": "Calculatrice", "icone": "🧮", "cible": "calc.exe" },
             { "id": "site", "libelle": "Site web", "icone": "🌐", "cible": "https://example.org" },
-            { "id": "micro", "libelle": "Micro", "icone": "🎤", "action": "micro" }
+            { "id": "micro", "libelle": "Micro", "icone": "🎤", "action": "micro" },
+            { "id": "capture", "libelle": "Capture", "icone": "📸", "touches": "Win+Maj+S" }
           ]
         }
         """;
@@ -61,14 +63,25 @@ public sealed class Boutons(string dossier)
         {
             if (b is null || string.IsNullOrWhiteSpace(b.Id) || string.IsNullOrWhiteSpace(b.Libelle))
                 throw new InvalidDataException($"{Chemin} : chaque bouton exige id et libelle.");
-            if (b.Cible is null == b.Action is null || b.Cible is { } c && string.IsNullOrWhiteSpace(c))
-                throw new InvalidDataException($"{Chemin} : « {b.Id} » : indiquer soit \"cible\", soit \"action\" (exactement l'un des deux).");
+            if (new[] { b.Cible, b.Action, b.Touches }.Count(v => v is not null) != 1 || b.Cible is { } c && string.IsNullOrWhiteSpace(c))
+                throw new InvalidDataException($"{Chemin} : « {b.Id} » : indiquer soit \"cible\", soit \"action\", soit \"touches\" (exactement l'un des trois).");
             if (b.Action is not (null or "micro"))
                 throw new InvalidDataException($"{Chemin} : « {b.Id} » : action inconnue « {b.Action} » (acceptée : \"micro\").");
             if (!ids.Add(b.Id))
                 throw new InvalidDataException($"{Chemin} : id en double « {b.Id} ».");
             if (b.Cible is not null && !CibleAcceptee(b.Cible))
                 throw new InvalidDataException($"{Chemin} : « {b.Id} » : seuls les sites http et https sont acceptés.");
+            if (b.Touches is not null)
+            {
+                try
+                {
+                    Clavier.Analyser(b.Touches);
+                }
+                catch (InvalidDataException e)
+                {
+                    throw new InvalidDataException($"{Chemin} : « {b.Id} » : {e.Message}", e);
+                }
+            }
             boutons.Add(b);
         }
         return boutons;

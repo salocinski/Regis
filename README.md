@@ -4,7 +4,7 @@ Un « Stream Deck » personnel : un téléphone Android affiche des boutons qui 
 
 Une page web, servie en HTTPS sur le réseau local par un agent C# / .NET. Aucune application Android à installer, aucun service externe.
 
-**État :** socle (jalon M1) développé : HTTPS, appairage, grille de boutons, lancement d'une application, d'un fichier ou d'un site. Pas encore essayé sur un vrai téléphone.
+**État :** socle (jalon M1) développé : HTTPS, appairage, grille de boutons, lancement d'une application, d'un fichier ou d'un site, raccourcis clavier. Pas encore essayé sur un vrai téléphone.
 
 ## Lancer l'agent
 
@@ -66,15 +66,43 @@ Modifier `%LOCALAPPDATA%\Regis\regis.json` (créé avec des exemples). Seul le P
     { "id": "bloc-notes", "libelle": "Bloc-notes", "icone": "📝", "cible": "notepad.exe" },
     { "id": "notes", "libelle": "Notes", "icone": "📄", "cible": "%USERPROFILE%/Documents/notes.txt" },
     { "id": "site", "libelle": "Site", "icone": "🌐", "cible": "https://example.org" },
-    { "id": "micro", "libelle": "Micro", "icone": "🎤", "action": "micro" }
+    { "id": "micro", "libelle": "Micro", "icone": "🎤", "action": "micro" },
+    { "id": "capture", "libelle": "Capture", "icone": "📸", "touches": "Win+Maj+S" }
   ]
 }
 ```
 
 - `id` unique et `libelle` obligatoires ; `icone` (un emoji) et `arguments` facultatifs.
-- Chaque bouton a soit `cible`, soit `action` : exactement l'un des deux.
+- Chaque bouton a soit `cible`, soit `action`, soit `touches` : exactement l'un des trois.
 - `cible` : application, fichier ou site `http`/`https` ; les autres protocoles sont refusés.
 - `action` : commande intégrée. Seule valeur acceptée : `"micro"`.
+- `touches` : raccourci clavier envoyé au PC (voir ci-dessous).
+
+### Raccourcis clavier et capture d'écran
+
+Les touches sont séparées par `+`, appuyées dans l'ordre écrit puis relâchées ; la casse est indifférente. Une touche inconnue ou répétée rend la configuration invalide (détail dans la console du PC).
+
+| Acceptées | Noms |
+|---|---|
+| Modificateurs | `Ctrl`, `Alt`, `Maj`, `Win` |
+| Lettres, chiffres, fonctions | `A` à `Z`, `0` à `9` (rangée du haut), `F1` à `F24` |
+| Autres | `ImprEcran`, `Echap`, `Tab`, `Entree`, `Espace`, `Retour`, `Suppr`, `Inser`, `Origine`, `Fin`, `PagePrec`, `PageSuiv`, `Haut`, `Bas`, `Gauche`, `Droite` |
+
+La ponctuation, `AltGr`, le pavé numérique et les touches multimédia ne sont pas acceptés.
+
+Capture d'écran : `Win+Maj+S` (choisir une zone) ou `Win+ImprEcran` (tout l'écran, enregistré dans Images > Captures d'écran). Un `regis.json` déjà créé n'est pas modifié : ajouter soi-même le bouton.
+
+```json
+{ "id": "capture", "libelle": "Capture", "icone": "📸", "touches": "Win+Maj+S" }
+```
+
+Limites de Windows :
+
+- Le raccourci va à la fenêtre active du PC.
+- Si cette fenêtre est lancée en administrateur (et pas l'agent), Windows ignore les frappes **sans le signaler** : le téléphone affiche quand même un succès.
+- Session verrouillée ou écran d'élévation (UAC) : les frappes n'arrivent pas ; l'échec n'est affiché que si Windows le signale.
+- `Win+L` et `Ctrl+Alt+Suppr` sont réservés par Windows et ne peuvent pas être simulés.
+- Une touche maintenue au clavier du PC au même moment se combine avec le raccourci.
 
 ### Couper le micro
 
@@ -86,6 +114,10 @@ Un `regis.json` déjà créé n'est pas modifié : ajouter soi-même ce bouton d
 
 Le bouton coupe ou réactive le micro par défaut de Windows et affiche son état en direct, même changé depuis Windows. Le « périphérique de communication par défaut », s'il est différent, n'est pas coupé.
 
+## Mixeur audio
+
+En haut de la page : le volume général et un curseur par application ayant une session audio sur la sortie par défaut de Windows (les sessions d'un même programme partagent un curseur). La liste se met à jour chaque seconde. Sans périphérique de sortie, le panneau est masqué.
+
 ## Spotify
 
 Sous la grille, la page affiche le titre, l'artiste et la pochette du morceau Spotify, avec les boutons précédent, lecture/pause et suivant. L'agent passe par les commandes multimédia de Windows : aucun compte, clé ni service externe, et rien à configurer. Seule l'application Spotify du PC est visée (pas le lecteur web dans un navigateur). Fermée, la page l'indique et grise les boutons.
@@ -93,7 +125,7 @@ Sous la grille, la page affiche le titre, l'artiste et la pochette du morceau Sp
 ## Sécurité
 
 - Sans appairage, toute requête `/api` (actions, boutons, canal en direct) est refusée. Restent publics : la page et le certificat de l'autorité (sans clé).
-- Le téléphone n'envoie qu'un identifiant de bouton et ne reçoit jamais les cibles.
+- Le téléphone n'envoie qu'un identifiant de bouton (ou, pour le mixeur, un identifiant d'application et un volume de 0 à 100) et ne reçoit jamais les cibles ni les raccourcis.
 - Les requêtes qui agissent doivent venir de la page de Regis (contrôle de l'origine, cookie `HttpOnly`, `Secure`, `SameSite=Strict`).
 - Une revue de sécurité reste à faire avant un usage courant (jalon M2). Ne pas exposer le port sur Internet.
 
@@ -103,7 +135,7 @@ Sous la grille, la page affiche le titre, l'artiste et la pochette du morceau Sp
 dotnet test Regis.slnx
 ```
 
-Les tests ne lancent aucune application et ne modifient pas le magasin de certificats.
+Les tests ne lancent aucune application, n'envoient aucune frappe et ne modifient pas le magasin de certificats.
 
 - Besoin, jalons et questions ouvertes : [docs/CADRAGE.md](docs/CADRAGE.md)
 - Tableau des tâches : `kanban.html` (cadre ATLAS)
