@@ -19,8 +19,6 @@ public sealed class MixeurTests : IDisposable
 
     public MixeurTests()
     {
-        // Appareil déjà appairé : au démarrage, l'agent n'ouvre pas de code qui remplacerait celui du test.
-        File.WriteAllText(Path.Combine(_dossier, "appareil.txt"), "");
         _fabrique = new WebApplicationFactory<Program>().WithWebHostBuilder(b =>
         {
             b.UseSetting("dossier", _dossier);

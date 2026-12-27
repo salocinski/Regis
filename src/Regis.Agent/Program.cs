@@ -20,6 +20,7 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton(sp => new Appairage(dossier, sp.GetRequiredService<TimeProvider>()));
 builder.Services.AddSingleton(new Boutons(dossier));
 builder.Services.AddSingleton<Action<Bouton>>(Boutons.Lancer);
+builder.Services.AddSingleton<IMicro, MicroWindows>();
 // Exécuté seulement au démarrage de Kestrel (pas par le serveur de test).
 builder.WebHost.ConfigureKestrel(k =>
 {
@@ -35,6 +36,7 @@ builder.WebHost.ConfigureKestrel(k =>
 var app = builder.Build();
 var appairage = app.Services.GetRequiredService<Appairage>();
 var boutons = app.Services.GetRequiredService<Boutons>();
+var micro = app.Services.GetRequiredService<IMicro>();
 boutons.CreerExempleSiAbsent();
 const string Cookie = "__Host-regis";
 
@@ -95,7 +97,7 @@ app.MapGet("/api/boutons", () =>
 {
     try
     {
-        return Results.Ok(boutons.Lire().Select(b => new { b.Id, b.Libelle, b.Icone }));
+        return Results.Ok(boutons.Lire().Select(b => new { b.Id, b.Libelle, b.Icone, b.Action }));
     }
     catch (InvalidDataException e)
     {
@@ -112,7 +114,10 @@ app.MapPost("/api/actions/{id}", (string id, Action<Bouton> lancer) =>
         var bouton = boutons.Lire().FirstOrDefault(b => b.Id == id);
         if (bouton is null)
             return Results.NotFound();
-        lancer(bouton);
+        if (bouton.Action == "micro")
+            micro.Basculer();
+        else
+            lancer(bouton);
         return Results.NoContent();
     }
     catch (Exception e)
@@ -124,7 +129,7 @@ app.MapPost("/api/actions/{id}", (string id, Action<Bouton> lancer) =>
 
 app.MapMixeur();
 
-// Canal en direct PC vers téléphone : prévient quand regis.json change.
+// Canal en direct PC vers téléphone : prévient quand regis.json ou l'état du micro change.
 app.MapGet("/api/evenements", (HttpContext ctx) =>
 {
     var jeton = ctx.Request.Cookies[Cookie];
@@ -135,15 +140,23 @@ async IAsyncEnumerable<SseItem<string>> Suivre(string? jeton, [EnumeratorCancell
 {
     using var fin = CancellationTokenSource.CreateLinkedTokenSource(abandon, app.Lifetime.ApplicationStopping);
     DateTime? version = null;
+    string? etatMicro = null;
     // Revérifie le jeton à chaque tour : un appareil remplacé est coupé.
     while (!fin.IsCancellationRequested && appairage.Autorise(jeton))
     {
         var actuelle = boutons.Version;
-        yield return actuelle == version ? new("", "battement") : new("", "boutons");
-        version = actuelle;
+        var etat = micro.Coupe switch { true => "coupe", false => "actif", null => "absent" };
+        if (actuelle != version)
+            yield return new("", "boutons");
+        if (etat != etatMicro)
+            yield return new(etat, "micro");
+        else if (actuelle == version)
+            yield return new("", "battement");
+        (version, etatMicro) = (actuelle, etat);
         try
         {
-            await Task.Delay(TimeSpan.FromSeconds(1), fin.Token);
+            // Moins d'une seconde, y compris pour un changement fait depuis Windows.
+            await Task.Delay(TimeSpan.FromMilliseconds(500), fin.Token);
         }
         catch (OperationCanceledException)
         {
@@ -151,6 +164,10 @@ async IAsyncEnumerable<SseItem<string>> Suivre(string? jeton, [EnumeratorCancell
         }
     }
 }
+
+// Ouvert avant le démarrage, pas dans ApplicationStarted : le serveur de test n'attend pas la fin de ce
+// rappel, qui remplacerait alors un code ouvert entre-temps.
+var code = args.Contains("--appairer") || !appairage.UnAppareilEstAppaire ? appairage.OuvrirCode() : null;
 
 app.Lifetime.ApplicationStarted.Register(() =>
 {
@@ -169,8 +186,8 @@ app.Lifetime.ApplicationStarted.Register(() =>
         Console.WriteLine($"Empreinte SHA-256 : {Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(ca)))}");
     }
 
-    if (args.Contains("--appairer") || !appairage.UnAppareilEstAppaire)
-        Console.WriteLine($"Code d'appairage (5 minutes, 5 essais) : {appairage.OuvrirCode()}");
+    if (code is not null)
+        Console.WriteLine($"Code d'appairage (5 minutes, 5 essais) : {code}");
     else
         Console.WriteLine("Un téléphone est appairé. Pour en appairer un autre : relancer avec --appairer.");
 });

@@ -10,5 +10,6 @@ input, button { font: inherit; padding: 12px; border-radius: 12px; border: 2px s
 #grille button { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; overflow: hidden; touch-action: manipulation; user-select: none; }
 #grille button:active { transform: scale(0.95); }
 #grille span { font-size: 2.5rem; }
+#grille button.coupe { border-color: #e90; background: #4a3200; }
 #grille button.ok { border-color: #3c3; background: #173a20; }
 #grille button.echec { border-color: #e55; background: #46191c; }

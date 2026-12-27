@@ -65,13 +65,26 @@ Modifier `%LOCALAPPDATA%\Regis\regis.json` (créé avec des exemples). Seul le P
   "boutons": [
     { "id": "bloc-notes", "libelle": "Bloc-notes", "icone": "📝", "cible": "notepad.exe" },
     { "id": "notes", "libelle": "Notes", "icone": "📄", "cible": "%USERPROFILE%/Documents/notes.txt" },
-    { "id": "site", "libelle": "Site", "icone": "🌐", "cible": "https://example.org" }
+    { "id": "site", "libelle": "Site", "icone": "🌐", "cible": "https://example.org" },
+    { "id": "micro", "libelle": "Micro", "icone": "🎤", "action": "micro" }
   ]
 }
 ```
 
-- `id` unique, `libelle` et `cible` obligatoires ; `icone` (un emoji) et `arguments` facultatifs.
+- `id` unique et `libelle` obligatoires ; `icone` (un emoji) et `arguments` facultatifs.
+- Chaque bouton a soit `cible`, soit `action` : exactement l'un des deux.
 - `cible` : application, fichier ou site `http`/`https` ; les autres protocoles sont refusés.
+- `action` : commande intégrée. Seule valeur acceptée : `"micro"`.
+
+### Couper le micro
+
+Un `regis.json` déjà créé n'est pas modifié : ajouter soi-même ce bouton dans la liste `boutons` (avec une virgule après le bouton précédent).
+
+```json
+{ "id": "micro", "libelle": "Micro", "icone": "🎤", "action": "micro" }
+```
+
+Le bouton coupe ou réactive le micro par défaut de Windows et affiche son état en direct, même changé depuis Windows. Le « périphérique de communication par défaut », s'il est différent, n'est pas coupé.
 
 ## Mixeur audio
 
