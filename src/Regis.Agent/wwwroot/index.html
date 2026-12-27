@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <title>Regis</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <p id="etat" role="status">Connexion…</p>
+  <form id="appairage" hidden>
+    <label for="code">Code affiché sur le PC</label>
+    <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+    <button>Appairer</button>
+  </form>
+  <main id="grille"></main>
+  <script src="app.js"></script>
+</body>
+</html>

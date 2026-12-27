@@ -1,0 +1,11 @@
+body { margin: 0; padding: 12px; background: #111318; color: #eee; font: 16px system-ui, sans-serif; }
+#etat { margin: 0 0 12px; min-height: 1.4em; text-align: center; color: #aab; }
+[hidden] { display: none !important; }
+form { display: grid; gap: 12px; max-width: 320px; margin: auto; }
+input, button { font: inherit; padding: 12px; border-radius: 12px; border: 2px solid #333845; background: #1d2029; color: inherit; }
+#grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 12px; }
+#grille button { aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; overflow: hidden; touch-action: manipulation; user-select: none; }
+#grille button:active { transform: scale(0.95); }
+#grille span { font-size: 2.5rem; }
+#grille button.ok { border-color: #3c3; background: #173a20; }
+#grille button.echec { border-color: #e55; background: #46191c; }

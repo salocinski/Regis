@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Regis.Agent/Regis.Agent.csproj" />
+  <Project Path="tests/Regis.Tests/Regis.Tests.csproj" />
+</Solution>
