@@ -4,6 +4,8 @@ const etat = document.getElementById("etat");
 const formulaire = document.getElementById("appairage");
 const grille = document.getElementById("grille");
 let canal = null;
+// "coupe", "actif", "absent" ou null (inconnu).
+let micro = null;
 
 function demanderAppairage() {
   canal?.close();
@@ -24,20 +26,33 @@ async function charger() {
   const boutons = await reponse.json();
   formulaire.hidden = true;
   grille.replaceChildren(...boutons.map(creerBouton));
+  afficherMicro();
   etat.textContent = "Connecté";
 }
 
-function creerBouton({ id, libelle, icone }) {
+function afficherMicro() {
+  const texte = { coupe: "Coupé", actif: "Ouvert", absent: "Aucun micro" }[micro] ?? "État inconnu";
+  for (const bouton of grille.querySelectorAll("[data-action=micro]")) {
+    bouton.classList.toggle("coupe", micro === "coupe");
+    bouton.querySelector("small").textContent = texte;
+  }
+}
+
+function creerBouton({ id, libelle, icone, action }) {
   const bouton = document.createElement("button");
   const image = document.createElement("span");
   image.setAttribute("aria-hidden", "true");
   image.textContent = icone ?? "▶";
   bouton.append(image, libelle);
-  bouton.addEventListener("click", () => agir(bouton, id, libelle));
+  if (action) {
+    bouton.dataset.action = action;
+    bouton.append(document.createElement("small"));
+  }
+  bouton.addEventListener("click", () => agir(bouton, id, libelle, action));
   return bouton;
 }
 
-async function agir(bouton, id, libelle) {
+async function agir(bouton, id, libelle, action) {
   let statut = 0;
   try {
     statut = (await fetch("/api/actions/" + encodeURIComponent(id), { method: "POST" })).status;
@@ -47,7 +62,7 @@ async function agir(bouton, id, libelle) {
   if (statut === 401) return demanderAppairage();
   const reussi = statut === 204;
   navigator.vibrate?.(reussi ? 40 : [80, 60, 80]);
-  etat.textContent = libelle + (reussi ? " : lancé" : " : échec");
+  etat.textContent = libelle + (reussi ? (action ? " : fait" : " : lancé") : " : échec");
   bouton.classList.add(reussi ? "ok" : "echec");
   setTimeout(() => bouton.classList.remove("ok", "echec"), 600);
 }
@@ -56,7 +71,14 @@ function ecouter() {
   canal?.close();
   canal = new EventSource("/api/evenements");
   canal.addEventListener("boutons", () => charger().catch(() => {}));
+  canal.addEventListener("micro", ({ data }) => {
+    micro = data;
+    afficherMicro();
+  });
   canal.onerror = () => {
+    // Ne pas laisser croire que le micro est toujours dans le dernier état reçu.
+    micro = null;
+    afficherMicro();
     etat.textContent = "PC injoignable, reconnexion…";
     // Fermé par le navigateur (refus HTTP) : vérifier l'appairage puis réessayer.
     if (canal.readyState === EventSource.CLOSED) setTimeout(demarrer, 3000);
