@@ -122,6 +122,8 @@ app.MapPost("/api/actions/{id}", (string id, Action<Bouton> lancer) =>
     }
 });
 
+app.MapMixeur();
+
 // Canal en direct PC vers téléphone : prévient quand regis.json change.
 app.MapGet("/api/evenements", (HttpContext ctx) =>
 {

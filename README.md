@@ -73,10 +73,14 @@ Modifier `%LOCALAPPDATA%\Regis\regis.json` (créé avec des exemples). Seul le P
 - `id` unique, `libelle` et `cible` obligatoires ; `icone` (un emoji) et `arguments` facultatifs.
 - `cible` : application, fichier ou site `http`/`https` ; les autres protocoles sont refusés.
 
+## Mixeur audio
+
+En haut de la page : le volume général et un curseur par application ayant une session audio sur la sortie par défaut de Windows (les sessions d'un même programme partagent un curseur). La liste se met à jour chaque seconde. Sans périphérique de sortie, le panneau est masqué.
+
 ## Sécurité
 
 - Sans appairage, toute requête `/api` (actions, boutons, canal en direct) est refusée. Restent publics : la page et le certificat de l'autorité (sans clé).
-- Le téléphone n'envoie qu'un identifiant de bouton et ne reçoit jamais les cibles.
+- Le téléphone n'envoie qu'un identifiant de bouton (ou, pour le mixeur, un identifiant d'application et un volume de 0 à 100) et ne reçoit jamais les cibles.
 - Les requêtes qui agissent doivent venir de la page de Regis (contrôle de l'origine, cookie `HttpOnly`, `Secure`, `SameSite=Strict`).
 - Une revue de sécurité reste à faire avant un usage courant (jalon M2). Ne pas exposer le port sur Internet.
 
