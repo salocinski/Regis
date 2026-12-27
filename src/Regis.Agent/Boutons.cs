@@ -3,7 +3,8 @@ using System.Text.Json;
 
 namespace Regis.Agent;
 
-public sealed record Bouton(string Id, string Libelle, string Cible, string? Icone = null, string? Arguments = null);
+/// <summary>Un bouton a soit une cible à lancer, soit une action intégrée.</summary>
+public sealed record Bouton(string Id, string Libelle, string? Cible = null, string? Icone = null, string? Arguments = null, string? Action = null);
 
 /// <summary>Lit regis.json. Aucune écriture hors création de l'exemple : seul le propriétaire modifie ce fichier.</summary>
 public sealed class Boutons(string dossier)
@@ -18,12 +19,14 @@ public sealed class Boutons(string dossier)
 
     public const string Exemple = """
         {
-          // Boutons de Regis. "cible" : application, fichier ou site http/https.
+          // Boutons de Regis. Chaque bouton a soit "cible" (application, fichier ou site http/https),
+          // soit "action" (commande intégrée : "micro" coupe ou réactive le micro).
           // Dans les chemins Windows, écrire / ou \\ (jamais un seul \).
           "boutons": [
             { "id": "bloc-notes", "libelle": "Bloc-notes", "icone": "📝", "cible": "notepad.exe" },
             { "id": "calculatrice", "libelle": "Calculatrice", "icone": "🧮", "cible": "calc.exe" },
-            { "id": "site", "libelle": "Site web", "icone": "🌐", "cible": "https://example.org" }
+            { "id": "site", "libelle": "Site web", "icone": "🌐", "cible": "https://example.org" },
+            { "id": "micro", "libelle": "Micro", "icone": "🎤", "action": "micro" }
           ]
         }
         """;
@@ -56,11 +59,15 @@ public sealed class Boutons(string dossier)
         var boutons = new List<Bouton>();
         foreach (var b in fichier?.Boutons ?? throw new InvalidDataException($"{Chemin} : liste \"boutons\" absente."))
         {
-            if (b is null || string.IsNullOrWhiteSpace(b.Id) || string.IsNullOrWhiteSpace(b.Libelle) || string.IsNullOrWhiteSpace(b.Cible))
-                throw new InvalidDataException($"{Chemin} : chaque bouton exige id, libelle et cible.");
+            if (b is null || string.IsNullOrWhiteSpace(b.Id) || string.IsNullOrWhiteSpace(b.Libelle))
+                throw new InvalidDataException($"{Chemin} : chaque bouton exige id et libelle.");
+            if (b.Cible is null == b.Action is null || b.Cible is { } c && string.IsNullOrWhiteSpace(c))
+                throw new InvalidDataException($"{Chemin} : « {b.Id} » : indiquer soit \"cible\", soit \"action\" (exactement l'un des deux).");
+            if (b.Action is not (null or "micro"))
+                throw new InvalidDataException($"{Chemin} : « {b.Id} » : action inconnue « {b.Action} » (acceptée : \"micro\").");
             if (!ids.Add(b.Id))
                 throw new InvalidDataException($"{Chemin} : id en double « {b.Id} ».");
-            if (!CibleAcceptee(b.Cible))
+            if (b.Cible is not null && !CibleAcceptee(b.Cible))
                 throw new InvalidDataException($"{Chemin} : « {b.Id} » : seuls les sites http et https sont acceptés.");
             boutons.Add(b);
         }
@@ -79,7 +86,7 @@ public sealed class Boutons(string dossier)
     /// <summary>Séparé du lancement pour être testé sans rien démarrer.</summary>
     public static ProcessStartInfo Preparer(Bouton bouton)
     {
-        var cible = Environment.ExpandEnvironmentVariables(bouton.Cible);
+        var cible = Environment.ExpandEnvironmentVariables(bouton.Cible!);
         return new ProcessStartInfo(cible)
         {
             UseShellExecute = true,
