@@ -11,6 +11,7 @@ function demanderAppairage() {
   canal?.close();
   canal = null;
   grille.replaceChildren();
+  document.getElementById("media").hidden = true;
   formulaire.hidden = false;
   etat.textContent = "Téléphone non appairé.";
 }
@@ -75,10 +76,12 @@ function ecouter() {
     micro = data;
     afficherMicro();
   });
+  canal.addEventListener("media", ({ data }) => afficherMedia(data));
   canal.onerror = () => {
     // Ne pas laisser croire que le micro est toujours dans le dernier état reçu.
     micro = null;
     afficherMicro();
+    afficherMedia(null);
     etat.textContent = "PC injoignable, reconnexion…";
     // Fermé par le navigateur (refus HTTP) : vérifier l'appairage puis réessayer.
     if (canal.readyState === EventSource.CLOSED) setTimeout(demarrer, 3000);

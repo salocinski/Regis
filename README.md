@@ -86,6 +86,10 @@ Un `regis.json` déjà créé n'est pas modifié : ajouter soi-même ce bouton d
 
 Le bouton coupe ou réactive le micro par défaut de Windows et affiche son état en direct, même changé depuis Windows. Le « périphérique de communication par défaut », s'il est différent, n'est pas coupé.
 
+## Spotify
+
+Sous la grille, la page affiche le titre, l'artiste et la pochette du morceau Spotify, avec les boutons précédent, lecture/pause et suivant. L'agent passe par les commandes multimédia de Windows : aucun compte, clé ni service externe, et rien à configurer. Seule l'application Spotify du PC est visée (pas le lecteur web dans un navigateur). Fermée, la page l'indique et grise les boutons.
+
 ## Sécurité
 
 - Sans appairage, toute requête `/api` (actions, boutons, canal en direct) est refusée. Restent publics : la page et le certificat de l'autorité (sans clé).
