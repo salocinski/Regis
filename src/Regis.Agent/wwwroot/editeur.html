@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Regis — éditeur</title>
+  <link rel="icon" href="icone-192.png">
+  <link rel="stylesheet" href="editeur.css">
+</head>
+<body>
+  <h1>Éditeur de Regis</h1>
+  <p id="message" role="status">Chargement…</p>
+  <h2>Boutons</h2>
+  <ul id="boutons"></ul>
+  <p>
+    <button type="button" id="ajouter">Ajouter un bouton</button>
+    <label>Depuis le menu Démarrer <select id="applications"><option value="">Choisir…</option></select></label>
+  </p>
+  <h2>Page selon l'application active</h2>
+  <p>Nom du processus sans « .exe » (Gestionnaire des tâches, onglet Détails), par exemple <code>spotify</code>.</p>
+  <ul id="pages"></ul>
+  <p><button type="button" id="ajouter-page">Ajouter une règle</button></p>
+  <p><button type="button" id="enregistrer" disabled>Enregistrer</button></p>
+  <script src="editeur.js"></script>
+</body>
+</html>

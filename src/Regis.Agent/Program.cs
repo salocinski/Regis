@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
+using System.Text.RegularExpressions;
 using Regis.Agent;
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions
@@ -22,10 +23,15 @@ builder.Services.AddSingleton(new Boutons(dossier));
 builder.Services.AddSingleton<Action<Bouton>>(Boutons.Lancer);
 builder.Services.AddSingleton<IMicro, MicroWindows>();
 builder.Services.AddSingleton<IMedia, MediaWindows>();
+builder.Services.AddSingleton<ICapteurs, CapteursWindows>();
+builder.Services.AddSingleton<ApplicationActive>(Editeur.FenetreActive);
+builder.Services.AddSingleton(new JetonEditeur(Convert.ToHexString(RandomNumberGenerator.GetBytes(16))));
 builder.Services.AddSingleton<Clavier.Envoi>(Clavier.EnvoyerWindows);
 // Exécuté seulement au démarrage de Kestrel (pas par le serveur de test).
+var serveurReel = false;
 builder.WebHost.ConfigureKestrel(k =>
 {
+    serveurReel = true;
     var certificat = Certificats.ChargerOuCreer(dossier, Certificats.AdressesLocales());
     k.Limits.MaxRequestBodySize = 4096;
     // --ecoute 127.0.0.1 : limite l'écoute à une adresse (essais sur le PC seul).
@@ -36,10 +42,13 @@ builder.WebHost.ConfigureKestrel(k =>
 });
 
 var app = builder.Build();
+var demarrage = Guid.NewGuid().ToString("N");
 var appairage = app.Services.GetRequiredService<Appairage>();
 var boutons = app.Services.GetRequiredService<Boutons>();
 var micro = app.Services.GetRequiredService<IMicro>();
 var media = app.Services.GetRequiredService<IMedia>();
+var applicationActive = app.Services.GetRequiredService<ApplicationActive>();
+var jetonEditeur = app.Services.GetRequiredService<JetonEditeur>().Valeur;
 boutons.CreerExempleSiAbsent();
 const string Cookie = "__Host-regis";
 
@@ -63,6 +72,12 @@ app.Use(async (ctx, suivant) =>
         && !appairage.Autorise(ctx.Request.Cookies[Cookie]))
     {
         ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+        return;
+    }
+    if (ctx.Request.Path.StartsWithSegments("/editeur-api")
+        && !Editeur.Autorise(ctx.Connection.RemoteIpAddress, ctx.Request.Host.Host, ctx.Request.Headers["X-Regis-Editeur"], jetonEditeur))
+    {
+        ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
         return;
     }
     await suivant();
@@ -132,6 +147,16 @@ app.MapPost("/api/actions/{id}", (string id, Action<Bouton> lancer, Clavier.Envo
     }
 });
 
+app.MapGet("/api/capteurs", (ICapteurs capteurs) => capteurs.Lire());
+app.MapEditeur();
+// Images des boutons, déposées sur le PC dans « icones » : nom simple, jamais un chemin.
+app.MapGet("/api/icones/{nom}", (string nom) =>
+{
+    var chemin = Path.Combine(dossier, "icones", nom);
+    return Regex.IsMatch(nom, @"^[a-z0-9-]+\.png\z") && File.Exists(chemin)
+        ? Results.File(chemin, "image/png")
+        : Results.NotFound();
+});
 app.MapMixeur();
 app.MapMedia();
 
@@ -148,21 +173,34 @@ async IAsyncEnumerable<SseItem<string>> Suivre(string? jeton, [EnumeratorCancell
     DateTime? version = null;
     string? etatMicro = null;
     string? etatMedia = null;
+    string? application = null;
+    IReadOnlyDictionary<string, string> pagesParApplication = new Dictionary<string, string>();
+    var annonce = false;
     // Revérifie le jeton à chaque tour : un appareil remplacé est coupé.
     while (!fin.IsCancellationRequested && appairage.Autorise(jeton))
     {
         var actuelle = boutons.Version;
         var etat = micro.Coupe switch { true => "coupe", false => "actif", null => "absent" };
         if (actuelle != version)
+        {
+            pagesParApplication = PagesParApplication();
             yield return new("", "boutons");
+        }
         if (etat != etatMicro)
             yield return new(etat, "micro");
         else if (actuelle == version)
             yield return new("", "battement");
         (version, etatMicro) = (actuelle, etat);
+        // Seulement quand l'application change : un balayage à la main n'est pas annulé.
+        var active = applicationActive();
+        if (active != application && (application = active) is not null && pagesParApplication.TryGetValue(application, out var page))
+            yield return new(page, "page");
         var morceau = await RoutesMedia.Etat(media);
         if (morceau != etatMedia)
             yield return new(etatMedia = morceau, "media");
+        // Une fois par connexion : la page se recharge si l'agent a redémarré depuis son chargement.
+        if (!annonce && (annonce = true))
+            yield return new(demarrage, "version");
         try
         {
             // Moins d'une seconde, y compris pour un changement fait depuis Windows.
@@ -175,6 +213,18 @@ async IAsyncEnumerable<SseItem<string>> Suivre(string? jeton, [EnumeratorCancell
     }
 }
 
+IReadOnlyDictionary<string, string> PagesParApplication()
+{
+    try
+    {
+        return boutons.LireConfiguration().PagesParApplication;
+    }
+    catch (InvalidDataException)
+    {
+        return new Dictionary<string, string>(); // Signalé par /api/boutons.
+    }
+}
+
 // Ouvert avant le démarrage, pas dans ApplicationStarted : le serveur de test n'attend pas la fin de ce
 // rappel, qui remplacerait alors un code ouvert entre-temps.
 var code = args.Contains("--appairer") || !appairage.UnAppareilEstAppaire ? appairage.OuvrirCode() : null;
@@ -183,6 +233,7 @@ app.Lifetime.ApplicationStarted.Register(() =>
 {
     var adresses = Certificats.AdressesLocales();
     Console.WriteLine($"Configuration : {boutons.Chemin}");
+    Console.WriteLine($"Éditeur (sur ce PC seulement) : https://localhost:{port}/editeur.html#{jetonEditeur}");
     foreach (var adresse in adresses)
         Console.WriteLine($"Page du téléphone : https://{adresse}:{port}");
 
@@ -200,6 +251,16 @@ app.Lifetime.ApplicationStarted.Register(() =>
         Console.WriteLine($"Code d'appairage (5 minutes, 5 essais) : {code}");
     else
         Console.WriteLine("Un téléphone est appairé. Pour en appairer un autre : relancer avec --appairer.");
+
+    // Chemin complet seulement : jamais un adb trouvé ailleurs.
+    var adb = builder.Configuration["adb"] ?? Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Android", "Sdk", "platform-tools", "adb.exe");
+    var hote = builder.Configuration["ecoute"] ?? adresses.FirstOrDefault()?.ToString();
+    if (serveurReel && hote is not null && File.Exists(adb))
+    {
+        Console.WriteLine("Branchement USB surveillé : la page s'ouvrira sur le téléphone.");
+        _ = TelephoneUsb.Surveiller(adb, $"https://{hote}:{port}", app.Logger, app.Lifetime.ApplicationStopping);
+    }
 });
 
 app.Run();

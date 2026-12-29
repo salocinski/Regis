@@ -1,15 +1,27 @@
 using System.Diagnostics;
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
+using System.Text.Unicode;
 
 namespace Regis.Agent;
 
 /// <summary>Un bouton a soit une cible à lancer, soit une action intégrée, soit un raccourci clavier.</summary>
 public sealed record Bouton(string Id, string Libelle, string? Cible = null, string? Icone = null, string? Arguments = null, string? Action = null, string? Touches = null);
 
-/// <summary>Lit regis.json. Aucune écriture hors création de l'exemple : seul le propriétaire modifie ce fichier.</summary>
+public sealed record Configuration(IReadOnlyList<Bouton> Boutons, IReadOnlyDictionary<string, string> PagesParApplication);
+
+/// <summary>Lit et écrit regis.json. Écrit seulement par l'éditeur, réservé au PC.</summary>
 public sealed class Boutons(string dossier)
 {
-    private sealed record Fichier(List<Bouton?>? Boutons);
+    private sealed record Fichier(List<Bouton?>? Boutons, Dictionary<string, string?>? PagesParApplication);
+
+    private static readonly JsonSerializerOptions Ecriture = new(JsonSerializerDefaults.Web)
+    {
+        WriteIndented = true,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+        Encoder = JavaScriptEncoder.Create(UnicodeRanges.All),
+    };
 
     private static readonly JsonSerializerOptions Options = new(JsonSerializerDefaults.Web)
     {
@@ -45,14 +57,40 @@ public sealed class Boutons(string dossier)
 
     /// <summary>Relit le fichier à chaque appel.</summary>
     /// <exception cref="InvalidDataException">Fichier illisible ou invalide.</exception>
-    public IReadOnlyList<Bouton> Lire()
+    public IReadOnlyList<Bouton> Lire() => LireConfiguration().Boutons;
+
+    public Configuration LireConfiguration()
+    {
+        try
+        {
+            return Analyser(File.ReadAllText(Chemin));
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            throw new InvalidDataException($"{Chemin} : {e.Message}", e);
+        }
+    }
+
+    /// <summary>Valide puis remplace regis.json ; l'ancien est gardé dans regis.json.bak.</summary>
+    /// <exception cref="InvalidDataException">Contenu refusé : rien n'est écrit.</exception>
+    public void Enregistrer(string json)
+    {
+        var configuration = Analyser(json);
+        var temporaire = Chemin + ".tmp";
+        File.WriteAllText(temporaire, JsonSerializer.Serialize(configuration, Ecriture));
+        if (File.Exists(Chemin))
+            File.Copy(Chemin, Chemin + ".bak", true);
+        File.Move(temporaire, Chemin, true);
+    }
+
+    private Configuration Analyser(string json)
     {
         Fichier? fichier;
         try
         {
-            fichier = JsonSerializer.Deserialize<Fichier>(File.ReadAllText(Chemin), Options);
+            fichier = JsonSerializer.Deserialize<Fichier>(json, Options);
         }
-        catch (Exception e) when (e is IOException or UnauthorizedAccessException or JsonException)
+        catch (JsonException e)
         {
             throw new InvalidDataException($"{Chemin} : {e.Message}", e);
         }
@@ -84,7 +122,13 @@ public sealed class Boutons(string dossier)
             }
             boutons.Add(b);
         }
-        return boutons;
+        var pages = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var (application, page) in fichier.PagesParApplication ?? [])
+        {
+            if (string.IsNullOrWhiteSpace(application) || page is not ("accueil" or "audio" or "actions") || !pages.TryAdd(application, page))
+                throw new InvalidDataException($"{Chemin} : « {application} » : application en double ou page inconnue (accueil, audio, actions).");
+        }
+        return new(boutons, pages);
     }
 
     private static bool CibleAcceptee(string cible) =>

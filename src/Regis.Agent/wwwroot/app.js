@@ -3,7 +3,11 @@
 const etat = document.getElementById("etat");
 const formulaire = document.getElementById("appairage");
 const grille = document.getElementById("grille");
+const pages = document.getElementById("pages");
+const onglets = document.getElementById("onglets");
 let canal = null;
+// Identifiant du démarrage de l'agent.
+let version = null;
 // "coupe", "actif", "absent" ou null (inconnu).
 let micro = null;
 
@@ -12,6 +16,7 @@ function demanderAppairage() {
   canal = null;
   grille.replaceChildren();
   document.getElementById("media").hidden = true;
+  pages.hidden = onglets.hidden = true;
   formulaire.hidden = false;
   etat.textContent = "Téléphone non appairé.";
 }
@@ -19,13 +24,14 @@ function demanderAppairage() {
 async function charger() {
   const reponse = await fetch("/api/boutons");
   if (reponse.status === 401) return demanderAppairage();
+  formulaire.hidden = true;
+  pages.hidden = onglets.hidden = false;
   if (!reponse.ok) {
     grille.replaceChildren();
     etat.textContent = "Configuration invalide : voir le PC.";
     return;
   }
   const boutons = await reponse.json();
-  formulaire.hidden = true;
   grille.replaceChildren(...boutons.map(creerBouton));
   afficherMicro();
   etat.textContent = "Connecté";
@@ -43,7 +49,12 @@ function creerBouton({ id, libelle, icone, action }) {
   const bouton = document.createElement("button");
   const image = document.createElement("span");
   image.setAttribute("aria-hidden", "true");
-  image.textContent = icone ?? "▶";
+  if (icone?.endsWith(".png")) {
+    const logo = document.createElement("img");
+    logo.src = "/api/icones/" + encodeURIComponent(icone);
+    logo.alt = "";
+    image.append(logo);
+  } else image.textContent = icone ?? "▶";
   bouton.append(image, libelle);
   if (action) {
     bouton.dataset.action = action;
@@ -76,6 +87,12 @@ function ecouter() {
     micro = data;
     afficherMicro();
   });
+  canal.addEventListener("version", ({ data }) => {
+    if (version && version !== data) location.reload();
+    version = data;
+  });
+  canal.addEventListener("page", ({ data }) =>
+    document.getElementById(data)?.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" }));
   canal.addEventListener("media", ({ data }) => afficherMedia(data));
   canal.onerror = () => {
     // Ne pas laisser croire que le micro est toujours dans le dernier état reçu.

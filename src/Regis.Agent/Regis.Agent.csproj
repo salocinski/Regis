@@ -10,5 +10,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Update="wwwroot\**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- dotnet watch relance l'agent quand la page change. -->
+    <Watch Include="wwwroot\**" />
   </ItemGroup>
 </Project>
