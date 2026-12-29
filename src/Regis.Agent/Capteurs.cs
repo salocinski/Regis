@@ -32,7 +32,9 @@ public sealed class CapteursWindows : ICapteurs
     {
         // Le libellé suit la langue de HWiNFO (« Températures à cœur ») ; le nom du capteur commence par « CPU ».
         var choisi = capteurs
-            .Where(c => c.Capteur?.StartsWith("CPU", StringComparison.OrdinalIgnoreCase) == true && c.Valeur?.Contains("°C") == true)
+            .Where(c => c.Capteur?.StartsWith("CPU", StringComparison.OrdinalIgnoreCase) == true && c.Valeur?.Contains("°C") == true
+                // « Distance au TjMAX » est une marge, pas une température.
+                && c.Libelle?.Contains("TjMAX", StringComparison.OrdinalIgnoreCase) != true)
             .OrderByDescending(c => c.Libelle?.StartsWith("CPU Package", StringComparison.OrdinalIgnoreCase) == true)
             .FirstOrDefault();
         return double.TryParse(choisi.Brute?.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var degres)

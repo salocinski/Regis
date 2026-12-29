@@ -78,6 +78,28 @@ public sealed class AgentTests : IDisposable
         Assert.Equal(HttpStatusCode.Unauthorized, (await Client().GetAsync("/api/icones/a.png")).StatusCode);
     }
 
+    [Theory]
+    [InlineData("/editeur-api/config", "localhost", true, 200)]
+    [InlineData("/EDITEUR-API/config", "localhost", false, 403)]
+    [InlineData("/editeur-api/config", "attaquant.example", true, 403)]
+    public async Task L_editeur_repond_au_PC_avec_le_jeton(string chemin, string hote, bool avecJeton, int attendu)
+    {
+        var jeton = _fabrique.Services.GetRequiredService<JetonEditeur>().Valeur;
+
+        var reponse = await _fabrique.Server.SendAsync(c =>
+        {
+            c.Connection.RemoteIpAddress = IPAddress.Loopback;
+            c.Request.Scheme = "https";
+            c.Request.Host = new(hote);
+            c.Request.Path = chemin;
+            c.Request.Method = "GET";
+            if (avecJeton)
+                c.Request.Headers["X-Regis-Editeur"] = jeton;
+        });
+
+        Assert.Equal(attendu, reponse.Response.StatusCode);
+    }
+
     [Fact]
     public async Task Le_manifeste_est_servi_avec_son_type()
     {

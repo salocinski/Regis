@@ -35,6 +35,12 @@ public sealed class EditeurTests : IDisposable
         Assert.Equal("Été", Assert.Single(boutons.Lire()).Libelle);
         Assert.Equal("audio", boutons.LireConfiguration().PagesParApplication["spotify"]);
         Assert.True(File.Exists(boutons.Chemin + ".bak"));
+
+        boutons.Enregistrer("""{ "boutons": [] }""");
+
+        Assert.Equal(Boutons.Exemple, File.ReadAllText(boutons.Chemin + ".origine"));
+        Assert.Throws<InvalidDataException>(() => boutons.Enregistrer(
+            """{ "boutons": [ { "id": "a", "libelle": "A", "cible": "a.exe", "icone": "Mon_Icone.png" } ] }"""));
     }
 
     [Fact]

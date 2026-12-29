@@ -130,7 +130,7 @@ L'écran reste allumé tant que Regis est affiché, avec l'heure sur l'accueil.
 
 ## Éditeur (sur le PC)
 
-Ouvrir **sur le PC** l'adresse « Éditeur » affichée par la console (elle change à chaque démarrage) et passer l'avertissement du certificat. On y ajoute, classe et supprime des boutons (y compris depuis le menu Démarrer) et on associe une page à une application active. L'ancien fichier est gardé dans `regis.json.bak` ; les commentaires de `regis.json` sont perdus à l'enregistrement. Le téléphone n'y a pas accès.
+Ouvrir **sur le PC** l'adresse « Éditeur » affichée par la console (elle change à chaque démarrage) et passer l'avertissement du certificat. On y ajoute, classe et supprime des boutons (y compris depuis le menu Démarrer) et on associe une page à une application active. L'ancien fichier est gardé dans `regis.json.bak`, et celui d'avant le premier enregistrement dans `regis.json.origine` ; les commentaires de `regis.json` sont perdus à l'enregistrement. Le téléphone n'y a pas accès.
 
 ## Mixeur audio
 

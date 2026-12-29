@@ -36,6 +36,7 @@ public sealed class CapteursTests
         Assert.Equal(54, CapteursWindows.AnalyserHwinfo([(Cpu, "Températures à cœur", "54 °C", "54")]));
         Assert.Equal(53, CapteursWindows.AnalyserHwinfo([("GPU [#0]", "Température", "44 °C", "44"), (Cpu, "Core 0", "40 °C", "40"),
             (Cpu, "CPU Package", "52,6 °C", "52,6")]));
+        Assert.Null(CapteursWindows.AnalyserHwinfo([(Cpu, "Distance au TjMAX", "46 °C", "46")]));
         Assert.Null(CapteursWindows.AnalyserHwinfo([(Cpu, "CPU Package Power", "30 W", "30")]));
         Assert.Null(CapteursWindows.AnalyserHwinfo([]));
     }

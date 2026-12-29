@@ -110,6 +110,12 @@
     applications.value = "";
   });
   enregistrer.addEventListener("click", async () => {
+    const noms = [...pages.querySelectorAll(".application")].map((c) => c.value.trim().toLowerCase());
+    if (new Set(noms).size !== noms.length) {
+      message.textContent = "Refusé : deux règles de page pour la même application.";
+      scrollTo(0, 0);
+      return;
+    }
     const reponse = await appeler({ method: "POST", body: JSON.stringify(lire()) }).catch(() => null);
     message.textContent = reponse?.ok
       ? "Enregistré : le téléphone se met à jour."

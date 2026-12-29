@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using System.Text.RegularExpressions;
 using System.Text.Unicode;
 
 namespace Regis.Agent;
@@ -76,12 +77,23 @@ public sealed class Boutons(string dossier)
     public void Enregistrer(string json)
     {
         var configuration = Analyser(json);
+        // Refusé à l'enregistrement seulement : un fichier existant reste lisible.
+        if (configuration.Boutons.FirstOrDefault(b => b.Icone?.EndsWith(".png", StringComparison.OrdinalIgnoreCase) == true
+                && !NomImage(b.Icone)) is { } fautif)
+            throw new InvalidDataException($"« {fautif.Libelle} » : nom d'image en minuscules, chiffres ou tirets (exemple : mon-icone.png).");
         var temporaire = Chemin + ".tmp";
         File.WriteAllText(temporaire, JsonSerializer.Serialize(configuration, Ecriture));
         if (File.Exists(Chemin))
+        {
+            // « .origine » n'est jamais réécrit : il garde les commentaires d'avant le premier enregistrement.
+            if (!File.Exists(Chemin + ".origine"))
+                File.Copy(Chemin, Chemin + ".origine");
             File.Copy(Chemin, Chemin + ".bak", true);
+        }
         File.Move(temporaire, Chemin, true);
     }
+
+    public static bool NomImage(string nom) => Regex.IsMatch(nom, @"^[a-z0-9-]+\.png\z");
 
     private Configuration Analyser(string json)
     {

@@ -2,7 +2,6 @@ using System.Net;
 using System.Net.ServerSentEvents;
 using System.Runtime.CompilerServices;
 using System.Security.Cryptography;
-using System.Text.RegularExpressions;
 using Regis.Agent;
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions
@@ -153,7 +152,7 @@ app.MapEditeur();
 app.MapGet("/api/icones/{nom}", (string nom) =>
 {
     var chemin = Path.Combine(dossier, "icones", nom);
-    return Regex.IsMatch(nom, @"^[a-z0-9-]+\.png\z") && File.Exists(chemin)
+    return Boutons.NomImage(nom) && File.Exists(chemin)
         ? Results.File(chemin, "image/png")
         : Results.NotFound();
 });
@@ -193,7 +192,7 @@ async IAsyncEnumerable<SseItem<string>> Suivre(string? jeton, [EnumeratorCancell
         (version, etatMicro) = (actuelle, etat);
         // Seulement quand l'application change : un balayage à la main n'est pas annulé.
         var active = applicationActive();
-        if (active != application && (application = active) is not null && pagesParApplication.TryGetValue(application, out var page))
+        if (active is not null && active != application && (application = active) is not null && pagesParApplication.TryGetValue(application, out var page))
             yield return new(page, "page");
         var morceau = await RoutesMedia.Etat(media);
         if (morceau != etatMedia)
