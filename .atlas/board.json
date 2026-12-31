@@ -1,5 +1,5 @@
 {
-  "estimated_total": 24,
+  "estimated_total": 29,
   "tickets": [
     {
       "id": "REG-001",
@@ -76,33 +76,33 @@
     {
       "id": "REG-010",
       "title": "Lot 1 : mixeur audio par application",
-      "description": "[NOTE 2026-12-25 12:44] Issu de REG-005 (volume). Un curseur par application ayant une session audio. Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:42:27Z",
+      "description": "[NOTE 2026-12-25 12:44] Issu de REG-005 (volume). Un curseur par application ayant une session audio. Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008\n[PR BLOQUÉE 2026-12-27] PR #6 : la CI est en échec : lire les checks de la PR, corriger, relancer les tests, pousser.\n\n[NOTE 2026-12-27 11:14] [PR] https://github.com/salocinski/Regis/pull/6 — mixeur (volume général + curseur par application, sortie par défaut ; NAudio.Wasapi 2.2.1 OK avec net10.0), base jalon/M2. Tests : 45/45 ; CI verte (a50b65c) après un premier échec dû à une course préexistante : au démarrage sous WebApplicationFactory, Program.cs peut ouvrir un code d'appairage qui remplace celui du test (corrigé dans MixeurTests ; AgentTests reste exposé). Essai réel local OK (réglage d'un point puis restauration). Non vérifié : vrai téléphone, navigateur, PC sans périphérique réel (simulé).\n[PR BLOQUÉE 2026-12-27] PR #6 en conflit avec jalon/M2 : rebaser la branche sur jalon/M2, résoudre les conflits, relancer les tests, pousser.\n\n[NOTE 2026-12-27 11:20] [PR] https://github.com/salocinski/Regis/pull/6 — conflit résolu (merge de jalon/M2 avec REG-011, c99bc86) : micro et mixeur conservés, une seule référence NAudio.Wasapi. Course au démarrage corrigée dans Program.cs (code d'appairage ouvert avant le démarrage, reproduite puis vérifiée avec délais temporaires). Tests 54/54, CI verte, PR fusionnable, non fusionnée. Non vérifié : vrai téléphone ; agent non relancé en réel après la fusion.\n\n[RESOLUTION 2026-12-27] PR #6 fusionnée — Feat - REG-010 : mixeur audio par application (https://github.com/salocinski/Regis/pull/6). Intégrée dans la branche de jalon jalon/M2 ; merge vers master à la charge du propriétaire. Clôture automatique par le pilote après fusion.",
+      "state": "done",
+      "updated_at": "2026-12-27T16:20:47Z",
       "assignee": ""
     },
     {
       "id": "REG-011",
       "title": "Lot 2 : couper le micro",
-      "description": "[NOTE 2026-12-25 12:44] Issu de REG-005 (micro). Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:42:28Z",
+      "description": "[NOTE 2026-12-25 12:44] Issu de REG-005 (micro). Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008\n\n[NOTE 2026-12-27 11:14] [PR] https://github.com/salocinski/Regis/pull/7 — bouton « action: micro » (NAudio.Wasapi 2.2.1), état en direct (500 ms), CI étendue à jalon/**. Tests 37/37, build Release sans avertissement, CI PR verte (1/1), essai réel en local (coupé/réactivé, état initial restauré). Limites : seul le périphérique par défaut est coupé (pas le périphérique de communication s'il diffère) ; non vérifié sur un vrai téléphone, sur un PC sans micro, ni changement depuis les réglages Windows (simulé en test).\n\n[RESOLUTION 2026-12-27] PR #7 fusionnée — Lot 2 - REG-011 : couper le micro, avec état en direct (https://github.com/salocinski/Regis/pull/7). Intégrée dans la branche de jalon jalon/M2 ; merge vers master à la charge du propriétaire. Clôture automatique par le pilote après fusion.",
+      "state": "done",
+      "updated_at": "2026-12-27T16:14:48Z",
       "assignee": ""
     },
     {
       "id": "REG-012",
       "title": "Lot 2 : contrôle de Spotify avec titre et pochette",
-      "description": "[NOTE 2026-12-25 12:44] Issu de REG-005 (média). Lecture, titre et pochette via les commandes multimédia de Windows, sans API Spotify. Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:42:30Z",
+      "description": "[NOTE 2026-12-25 12:44] Issu de REG-005 (média). Lecture, titre et pochette via les commandes multimédia de Windows, sans API Spotify. Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:54] dépendances : REG-008\n\n[RESOLUTION 2026-12-27] PR #9 fusionnée — Lot 2 - REG-012 : contrôle de Spotify avec titre et pochette (https://github.com/salocinski/Regis/pull/9). Intégrée dans la branche de jalon jalon/M2 ; merge vers master à la charge du propriétaire. Clôture automatique par le pilote après fusion.\n\n[NOTE 2026-12-27 11:48] [PR] https://github.com/salocinski/Regis/pull/9 — panneau Spotify (titre, artiste, pochette, précédent/lecture/suivant, état en direct) via GlobalSystemMediaTransportControls ; fusion de jalon/M2 incluse (REG-010, REG-013 conservées). Tests : 83/83, build Release 0 avertissement ; CI verte ; PR constatée fusionnée dans jalon/M2 (pas par le sous-agent). Essai local 127.0.0.1 sans Spotify lancé : 401 sans appairage, état null, pochette 404, commande inconnue 404. Non vérifié : Spotify réellement en lecture (titre, pochette, commandes), rendu sur téléphone.",
+      "state": "done",
+      "updated_at": "2026-12-27T16:48:47Z",
       "assignee": ""
     },
     {
       "id": "REG-013",
       "title": "Lot 2 : capture d'écran",
-      "description": "[NOTE 2026-12-25 12:44] Issu de REG-005 (raccourci clavier). Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:55] dépendances : REG-008\n\n[NOTE 2026-12-25 12:55] Élargie : tous les raccourcis clavier envoyés par un bouton, dont la capture d'écran.",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:42:31Z",
+      "description": "[NOTE 2026-12-25 12:44] Issu de REG-005 (raccourci clavier). Action en moins d'une seconde.\n\n[NOTE 2026-12-25 12:55] dépendances : REG-008\n\n[NOTE 2026-12-25 12:55] Élargie : tous les raccourcis clavier envoyés par un bouton, dont la capture d'écran.\n\n[NOTE 2026-12-27 11:24] [PR] https://github.com/salocinski/Regis/pull/8 — bouton « touches » (SendInput, relâchement des touches, refus des touches inconnues), bouton Capture dans l'exemple, README. Tests 75/75, build Release OK, CI verte, PR sans conflit (base jalon/M2). Essai local avec F24 seule (204). Non vérifié : capture réelle (Win+Maj+S, Win+ImprEcran), fenêtre élevée (Windows ne signale pas le blocage), session verrouillée, téléphone. REG-012 non fusionnée à la remise : conflit possible sur Program.cs et README.\n\n[RESOLUTION 2026-12-27] PR #8 fusionnée — Lot 2 - REG-013 : capture d'écran et raccourcis clavier (https://github.com/salocinski/Regis/pull/8). Intégrée dans la branche de jalon jalon/M2 ; merge vers master à la charge du propriétaire. Clôture automatique par le pilote après fusion.",
+      "state": "done",
+      "updated_at": "2026-12-27T16:24:47Z",
       "assignee": ""
     },
     {
@@ -140,17 +140,17 @@
     {
       "id": "REG-018",
       "title": "M3 : pages avec balayage",
-      "description": "[NOTE 2026-12-25 12:55] dépendances : REG-008",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:54:22Z",
+      "description": "[NOTE 2026-12-25 12:55] dépendances : REG-008\n\n[NOTE 2026-12-29 16:44] [RELECTURE 2026-12-29] Autre agent (Sonnet), commit 95fcad5 : rien de grave, 105/105 tests. 3 moyens : doublon de règle de page perdu dans l'éditeur ; événement « page » renvoyé après une fenêtre inconnue ; commentaires de regis.json perdus au 2e enregistrement (.bak écrasé). Plusieurs points faibles et tests manquants (cas positif de l'éditeur). Corrections en attente du propriétaire.\n\n[NOTE 2026-12-29 16:45] [2026-12-29] Les 3 moyens de la relecture et les points TjMAX, nom d'image, test du cas autorisé sont corrigés et commités ; 108 tests verts. Autres points faibles non traités. Pas de push ni de PR.\n\n[NOTE 2026-12-31 00:07] [PR] 2026-12-31 https://github.com/salocinski/Regis/pull/10 (base jalon/M2, commits 95fcad5 + 96f1f1f, 108 tests verts). Fusion : propriétaire.",
+      "state": "doing",
+      "updated_at": "2026-12-29T19:48:00Z",
       "assignee": ""
     },
     {
       "id": "REG-019",
       "title": "M3 : écran allumé et horloge au repos",
-      "description": "[NOTE 2026-12-25 12:55] dépendances : REG-008",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:54:24Z",
+      "description": "[NOTE 2026-12-25 12:55] dépendances : REG-008\n\n[NOTE 2026-12-29 15:26] [PRISE 2026-12-29] dans le worktree REG-018 (dépend des pages, non commitées). Développé, 101 tests verts. [PR] pas encore : attente de l'essai sur téléphone et de la relecture. Éditeur réservé au PC (boucle locale + jeton) : à vérifier en priorité à la relecture et dans REG-017.\n\n[NOTE 2026-12-31 00:07] [PR] 2026-12-31 https://github.com/salocinski/Regis/pull/10 (base jalon/M2, commits 95fcad5 + 96f1f1f, 108 tests verts). Fusion : propriétaire.",
+      "state": "doing",
+      "updated_at": "2026-12-29T20:24:13Z",
       "assignee": ""
     },
     {
@@ -164,33 +164,73 @@
     {
       "id": "REG-021",
       "title": "M3 : changement de page selon l'application active",
-      "description": "[NOTE 2026-12-25 12:55] dépendances : REG-018",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:54:28Z",
+      "description": "[NOTE 2026-12-25 12:55] dépendances : REG-018\n\n[NOTE 2026-12-29 15:26] [PRISE 2026-12-29] dans le worktree REG-018 (dépend des pages, non commitées). Développé, 101 tests verts. [PR] pas encore : attente de l'essai sur téléphone et de la relecture. Éditeur réservé au PC (boucle locale + jeton) : à vérifier en priorité à la relecture et dans REG-017.\n\n[NOTE 2026-12-31 00:07] [PR] 2026-12-31 https://github.com/salocinski/Regis/pull/10 (base jalon/M2, commits 95fcad5 + 96f1f1f, 108 tests verts). Fusion : propriétaire.",
+      "state": "doing",
+      "updated_at": "2026-12-29T20:24:13Z",
       "assignee": ""
     },
     {
       "id": "REG-022",
       "title": "M3 : éditeur visuel et liste des applications du menu Démarrer",
-      "description": "[NOTE 2026-12-25 12:55] dépendances : REG-018",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:54:30Z",
+      "description": "[NOTE 2026-12-25 12:55] dépendances : REG-018\n\n[NOTE 2026-12-29 15:26] [PRISE 2026-12-29] dans le worktree REG-018 (dépend des pages, non commitées). Développé, 101 tests verts. [PR] pas encore : attente de l'essai sur téléphone et de la relecture. Éditeur réservé au PC (boucle locale + jeton) : à vérifier en priorité à la relecture et dans REG-017.\n\n[NOTE 2026-12-31 00:07] [PR] 2026-12-31 https://github.com/salocinski/Regis/pull/10 (base jalon/M2, commits 95fcad5 + 96f1f1f, 108 tests verts). Fusion : propriétaire.",
+      "state": "doing",
+      "updated_at": "2026-12-29T20:24:13Z",
       "assignee": ""
     },
     {
       "id": "REG-023",
       "title": "M3 : utilisation du CPU et du GPU en pourcentage",
-      "description": "[NOTE 2026-12-25 12:55] dépendances : REG-008\n\n[NOTE 2026-12-25 12:56] Ajout demandé par le propriétaire : afficher aussi le pourcentage d'utilisation de la RAM, avec le CPU et le GPU. Températures toujours reportées.",
-      "state": "todo",
-      "updated_at": "2026-12-25T17:54:32Z",
+      "description": "[NOTE 2026-12-25 12:55] dépendances : REG-008\n\n[NOTE 2026-12-25 12:56] Ajout demandé par le propriétaire : afficher aussi le pourcentage d'utilisation de la RAM, avec le CPU et le GPU. Températures toujours reportées.\n\n[NOTE 2026-12-31 00:07] [PR] 2026-12-31 https://github.com/salocinski/Regis/pull/10 (base jalon/M2, commits 95fcad5 + 96f1f1f, 108 tests verts). Fusion : propriétaire.",
+      "state": "doing",
+      "updated_at": "2026-12-29T19:48:00Z",
       "assignee": ""
     },
     {
       "id": "REG-024",
       "title": "Revue de sécurité intermédiaire du socle (M1)",
-      "description": "Demandée par le propriétaire le 2026-12-26. Lecture seule du code fusionné (jalon/M1, ee06ba6). Ne remplace pas REG-017 (revue finale, après les lots).\n\n[NOTE 2026-12-26 11:21] [REVUE 2026-12-26] Code fusionné jalon/M1 ee06ba6. Aucun problème grave ni moyen trouvé. 23/23 tests verts ; aucun paquet NuGet vulnérable connu ; sondes en boucle locale : accès sans appairage, sans origine ou d'origine étrangère refusés, serveur.pfx et appareil.txt non servis, pas de HTTP. Points faibles : ne pas lancer l'agent en administrateur (regis.json modifiable par la session) ; jeton sans expiration (révocation : supprimer appareil.txt) ; un appareil du réseau peut épuiser les 5 essais d'appairage ; serveur.pfx sans mot de passe (shortcut documenté) ; cookie partagé entre ports du même hôte ; actions CI épinglées par étiquette. Non vérifié : vrai téléphone, pare-feu réel. REG-017 (revue finale) reste à faire. Aucun code modifié.\n\n[NOTE 2026-12-26 14:18] [REVUE 2026-12-26, reprise] Complément après la PR #3 (REG-009) : seul changement sous src/, Boutons.Preparer séparé de Lancer, même comportement, aucune nouvelle entrée venant du téléphone. Conclusions inchangées. Revue terminée ; aucun code modifié, donc ni branche ni PR. À valider par le propriétaire.",
+      "description": "Demandée par le propriétaire le 2026-12-26. Lecture seule du code fusionné (jalon/M1, ee06ba6). Ne remplace pas REG-017 (revue finale, après les lots).\n\n[NOTE 2026-12-26 11:21] [REVUE 2026-12-26] Code fusionné jalon/M1 ee06ba6. Aucun problème grave ni moyen trouvé. 23/23 tests verts ; aucun paquet NuGet vulnérable connu ; sondes en boucle locale : accès sans appairage, sans origine ou d'origine étrangère refusés, serveur.pfx et appareil.txt non servis, pas de HTTP. Points faibles : ne pas lancer l'agent en administrateur (regis.json modifiable par la session) ; jeton sans expiration (révocation : supprimer appareil.txt) ; un appareil du réseau peut épuiser les 5 essais d'appairage ; serveur.pfx sans mot de passe (shortcut documenté) ; cookie partagé entre ports du même hôte ; actions CI épinglées par étiquette. Non vérifié : vrai téléphone, pare-feu réel. REG-017 (revue finale) reste à faire. Aucun code modifié.\n\n[NOTE 2026-12-26 14:18] [REVUE 2026-12-26, reprise] Complément après la PR #3 (REG-009) : seul changement sous src/, Boutons.Preparer séparé de Lancer, même comportement, aucune nouvelle entrée venant du téléphone. Conclusions inchangées. Revue terminée ; aucun code modifié, donc ni branche ni PR. À valider par le propriétaire.\n\n[NOTE 2026-12-29 14:39] [REVUE 2026-12-29] Aucune nouvelle analyse : la revue de jalon/M1 (ee06ba6) est consignée ci-dessus. [PR] aucune (lecture seule). Non couvert par cette revue : code fusionné depuis (Boutons, Clavier, Media, Micro, Mixeur, Program.cs, app.js, media.js, mixeur.js), à traiter par REG-017 ou une carte dédiée. Le dossier .atlas/worktrees/REG-024 est vide et non enregistré dans git. En attente de validation du propriétaire avant clôture.\n\n[RESOLUTION 2026-12-29] [RESOLUTION 2026-12-29] Revue validée par le propriétaire. Preuves : revue du 2026-12-26 sur jalon/M1 ee06ba6 (notes ci-dessus). Aucun code modifié, pas de PR. Le code fusionné depuis reste à revoir (REG-017).",
+      "state": "done",
+      "updated_at": "2026-12-29T19:40:12Z",
+      "assignee": "claude-code"
+    },
+    {
+      "id": "REG-025",
+      "title": "Rechargement automatique de la page après une mise à jour",
+      "description": "[NOTE 2026-12-29 15:55] [2026-12-29] Rechargement : événement « version » + dotnet watch, dans le worktree REG-018, vérifié (102 tests, redémarrage sur modification de wwwroot). Liaison USB : en attente d'une décision du propriétaire (adb requis).\n\n[NOTE 2026-12-31 00:07] [PR] 2026-12-31 https://github.com/salocinski/Regis/pull/10 (base jalon/M2, commits 95fcad5 + 96f1f1f, 108 tests verts). Fusion : propriétaire.",
       "state": "doing",
-      "updated_at": "2026-12-26T16:18:36Z",
+      "updated_at": "2026-12-29T20:53:07Z",
+      "assignee": ""
+    },
+    {
+      "id": "REG-026",
+      "title": "Ouverture automatique de Regis au branchement USB du téléphone",
+      "description": "[NOTE 2026-12-29 16:13] [2026-12-29] Développé dans le worktree REG-018 (TelephoneUsb.cs). Non essayé avec adb ni un téléphone : adb à installer et débogage USB à activer par le propriétaire.\n\n[NOTE 2026-12-29 16:18] [2026-12-29] adb (platform-tools officiels de Google, signature vérifiée) installé dans E:\\Android\\platform-tools à la demande du propriétaire ; lancer l'agent avec --adb. Essai sur téléphone à faire.\n\n[NOTE 2026-12-31 00:07] [PR] 2026-12-31 https://github.com/salocinski/Regis/pull/10 (base jalon/M2, commits 95fcad5 + 96f1f1f, 108 tests verts). Fusion : propriétaire.",
+      "state": "doing",
+      "updated_at": "2026-12-29T21:13:07Z",
+      "assignee": ""
+    },
+    {
+      "id": "REG-027",
+      "title": "Logos en image sur les boutons",
+      "description": "[NOTE 2026-12-29 16:34] [2026-12-29] Images de boutons (.png dans %LOCALAPPDATA%\\Regis\\icones), logos YouTube et Twitch téléchargés avec l'accord du propriétaire, hors dépôt. Dans le worktree REG-018, non commité.\n\n[NOTE 2026-12-31 00:07] [PR] 2026-12-31 https://github.com/salocinski/Regis/pull/10 (base jalon/M2, commits 95fcad5 + 96f1f1f, 108 tests verts). Fusion : propriétaire.",
+      "state": "doing",
+      "updated_at": "2026-12-29T21:33:56Z",
+      "assignee": ""
+    },
+    {
+      "id": "REG-028",
+      "title": "Bouton actualiser sur toutes les pages",
+      "description": "[NOTE 2026-12-29 16:38] [2026-12-29] Bouton ⟳ dans la barre d'onglets. Dans le worktree REG-018, non commité.\n\n[NOTE 2026-12-31 00:07] [PR] 2026-12-31 https://github.com/salocinski/Regis/pull/10 (base jalon/M2, commits 95fcad5 + 96f1f1f, 108 tests verts). Fusion : propriétaire.",
+      "state": "doing",
+      "updated_at": "2026-12-29T21:38:07Z",
+      "assignee": ""
+    },
+    {
+      "id": "REG-029",
+      "title": "Revue de sécurité de la PR #10 (avant fusion)",
+      "description": "[NOTE 2026-12-31 13:32] [2026-12-31] Revue (agent Sonnet, lecture seule, PR #10 à 96f1f1f) : aucun constat grave. Moyen : adb lancé au démarrage depuis un chemin modifiable sans droits (dangereux si l'agent tourne en administrateur). Faibles : /api/capteurs sans cache ; jeton éditeur visible dans la barre d'adresse. Non reproduit. Corrections en attente de la décision du propriétaire.\n\n[NOTE 2026-12-31 13:34] [2026-12-31] [PR] les 3 points sont corrigés et poussés sur la PR #10, à la demande du propriétaire ; 108 tests verts. Refus en administrateur non essayé en session élevée. Corrections non relues. Fusion et clôture : propriétaire.\n\n[NOTE 2026-12-31 13:34] [2026-12-31] Rectificatif : la PR #10 a été fusionnée avant l'envoi ; les 3 corrections NE sont PAS dans jalon/M2. Elles sont commitées en local sur fix/REG-029, non poussées ; accord demandé au propriétaire pour pousser et ouvrir une PR.\n\n[NOTE 2026-12-31 13:37] [PR] 2026-12-31 https://github.com/salocinski/Regis/pull/11 : corrections poussées depuis fix/REG-029 vers jalon/M2. Fusion : propriétaire.\n\n[RESOLUTION 2026-12-31] [RESOLUTION 2026-12-31] Revue faite, aucun constat grave ; les 3 corrections sont fusionnées dans jalon/M2 par la PR #11 (commit 2b8d05a), 108 tests verts, CI passée. Refus en administrateur non essayé en session élevée.",
+      "state": "done",
+      "updated_at": "2026-12-31T23:20:13Z",
       "assignee": ""
     }
   ]
