@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#111318">
   <title>Regis</title>
-  <link rel="icon" href="data:,">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icone-192.png">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,8 +17,26 @@
     <input id="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
     <button>Appairer</button>
   </form>
+  <nav id="onglets" aria-label="Pages" hidden>
+    <button type="button" data-page="accueil" aria-current="page">Accueil</button>
+    <button type="button" data-page="audio">Mixeur</button>
+    <button type="button" data-page="actions">Actions</button>
+    <button type="button" id="actualiser" aria-label="Actualiser">⟳</button>
+    <button type="button" id="plein" aria-label="Plein écran en paysage">⛶</button>
+  </nav>
+  <main id="pages" hidden>
+  <section id="accueil" class="page" aria-label="Accueil">
+    <dl id="mesures">
+      <div><dt>Heure</dt><dd id="horloge">—</dd></div>
+      <div><dt>Processeur</dt><dd data-mesure="cpu" data-unite=" %">—</dd></div>
+      <div><dt>Température CPU</dt><dd data-mesure="temperatureCpu" data-unite=" °C">—</dd></div>
+      <div><dt>Mémoire RAM</dt><dd data-mesure="ram" data-unite=" %">—</dd></div>
+      <div><dt>Carte graphique</dt><dd data-mesure="gpu" data-unite=" %">—</dd></div>
+      <div><dt>Température GPU</dt><dd data-mesure="temperatureGpu" data-unite=" °C">—</dd></div>
+    </dl>
+  </section>
+  <section id="audio" class="page" aria-label="Audio">
   <section id="mixeur" aria-label="Mixeur audio" hidden></section>
-  <main id="grille"></main>
   <section id="media" aria-label="Spotify" hidden>
     <img id="pochette" alt="" hidden>
     <p id="titre"></p>
@@ -25,8 +45,12 @@
     <button type="button" data-media="lecture" aria-label="Lecture">▶</button>
     <button type="button" data-media="suivant" aria-label="Morceau suivant">⏭</button>
   </section>
+  </section>
+  <section id="actions" class="page" aria-label="Actions"><div id="grille"></div></section>
+  </main>
   <script src="media.js"></script>
   <script src="app.js"></script>
   <script src="mixeur.js"></script>
+  <script src="pages.js"></script>
 </body>
 </html>

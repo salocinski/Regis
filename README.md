@@ -72,7 +72,7 @@ Modifier `%LOCALAPPDATA%\Regis\regis.json` (créé avec des exemples). Seul le P
 }
 ```
 
-- `id` unique et `libelle` obligatoires ; `icone` (un emoji) et `arguments` facultatifs.
+- `id` unique et `libelle` obligatoires ; `icone` (un emoji, ou le nom d’une image `.png` déposée dans `%LOCALAPPDATA%\Regis\icones`) et `arguments` facultatifs.
 - Chaque bouton a soit `cible`, soit `action`, soit `touches` : exactement l'un des trois.
 - `cible` : application, fichier ou site `http`/`https` ; les autres protocoles sont refusés.
 - `action` : commande intégrée. Seule valeur acceptée : `"micro"`.
@@ -113,6 +113,24 @@ Un `regis.json` déjà créé n'est pas modifié : ajouter soi-même ce bouton d
 ```
 
 Le bouton coupe ou réactive le micro par défaut de Windows et affiche son état en direct, même changé depuis Windows. Le « périphérique de communication par défaut », s'il est différent, n'est pas coupé.
+
+## Pages
+
+Trois pages côte à côte, à balayer vers la gauche ou la droite (ou par les onglets) : **Accueil** (processeur, mémoire, carte graphique), **Mixeur** (volumes et Spotify), **Actions** (les boutons). Le bouton ⛶ passe en plein écran et bloque le paysage. Pour ne plus voir la barre d’adresse : menu ⋮ de Chrome > « Ajouter à l’écran d’accueil », puis ouvrir Regis par cette icône.
+
+Les mesures de la carte graphique viennent de `nvidia-smi` (NVIDIA seulement). La température du processeur vient de HWiNFO, qui doit tourner : dans la fenêtre des capteurs, réglages > onglet « HWiNFO Gadget », activer l'export puis cocher « Report value in Gadget » pour `CPU Package`. Sinon la case affiche « — ».
+
+Pour que les modifications du code s'appliquent seules, lancer `dotnet watch --project src/Regis.Agent --no-hot-reload run -c Release` : l'agent redémarre et la page du téléphone se recharge.
+
+### Ouverture au branchement USB (facultatif)
+
+Décompresser les [platform-tools d'Android](https://developer.android.com/tools/releases/platform-tools) pour obtenir `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe` (ou indiquer `--adb <chemin>`), activer le débogage USB sur le téléphone et autoriser ce PC. Au branchement, la page s'ouvre sur le téléphone (déverrouillé), toujours par le Wi-Fi. Le débogage USB donne au PC autorisé un large contrôle du téléphone.
+
+L'écran reste allumé tant que Regis est affiché, avec l'heure sur l'accueil.
+
+## Éditeur (sur le PC)
+
+Ouvrir **sur le PC** l'adresse « Éditeur » affichée par la console (elle change à chaque démarrage) et passer l'avertissement du certificat. On y ajoute, classe et supprime des boutons (y compris depuis le menu Démarrer) et on associe une page à une application active. L'ancien fichier est gardé dans `regis.json.bak`, et celui d'avant le premier enregistrement dans `regis.json.origine` ; les commentaires de `regis.json` sont perdus à l'enregistrement. Le téléphone n'y a pas accès.
 
 ## Mixeur audio
 

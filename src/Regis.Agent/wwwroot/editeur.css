@@ -1,0 +1,7 @@
+body { max-width: 900px; margin: 0 auto; padding: 16px; font: 16px system-ui, sans-serif; background: #111318; color: #eee; }
+input, select, button { font: inherit; padding: 8px; border-radius: 8px; border: 1px solid #333845; background: #1d2029; color: inherit; }
+ul { list-style: none; padding: 0; }
+li { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.icone { width: 4em; }
+.valeur { flex: 1; min-width: 14em; }
+#message { min-height: 1.4em; color: #fc6; }

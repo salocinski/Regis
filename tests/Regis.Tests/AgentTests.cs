@@ -27,7 +27,7 @@ public sealed class AgentTests : IDisposable
             b.UseSetting("dossier", _dossier);
             // Aucune application réelle n'est lancée.
             b.ConfigureTestServices(s => s.AddSingleton<Action<Bouton>>(x => _lances.Add(x.Id)).AddSingleton<IMicro>(new MicroFactice())
-                .AddSingleton<IMedia>(new MediaFactice()));
+                .AddSingleton<IMedia>(new MediaFactice()).AddSingleton<ICapteurs>(new CapteursFactices()).AddSingleton<ApplicationActive>(() => null));
         });
     }
 
@@ -57,8 +57,60 @@ public sealed class AgentTests : IDisposable
         return client;
     }
 
+    [Fact]
+    public async Task Un_telephone_appaire_n_accede_pas_a_l_editeur()
+    {
+        var client = await ClientAppaire();
+
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.GetAsync("/editeur-api/config")).StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, (await client.PostAsync("/editeur-api/config", new StringContent("{}"))).StatusCode);
+    }
+
+    [Fact]
+    public async Task Une_image_de_bouton_est_servie_au_seul_telephone_appaire()
+    {
+        Directory.CreateDirectory(Path.Combine(_dossier, "icones"));
+        File.WriteAllBytes(Path.Combine(_dossier, "icones", "a.png"), [0x89]);
+        var client = await ClientAppaire();
+
+        Assert.Equal("image/png", (await client.GetAsync("/api/icones/a.png")).Content.Headers.ContentType?.MediaType);
+        Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync("/api/icones/..%5Cregis.json")).StatusCode);
+        Assert.Equal(HttpStatusCode.Unauthorized, (await Client().GetAsync("/api/icones/a.png")).StatusCode);
+    }
+
+    [Theory]
+    [InlineData("/editeur-api/config", "localhost", true, 200)]
+    [InlineData("/EDITEUR-API/config", "localhost", false, 403)]
+    [InlineData("/editeur-api/config", "attaquant.example", true, 403)]
+    public async Task L_editeur_repond_au_PC_avec_le_jeton(string chemin, string hote, bool avecJeton, int attendu)
+    {
+        var jeton = _fabrique.Services.GetRequiredService<JetonEditeur>().Valeur;
+
+        var reponse = await _fabrique.Server.SendAsync(c =>
+        {
+            c.Connection.RemoteIpAddress = IPAddress.Loopback;
+            c.Request.Scheme = "https";
+            c.Request.Host = new(hote);
+            c.Request.Path = chemin;
+            c.Request.Method = "GET";
+            if (avecJeton)
+                c.Request.Headers["X-Regis-Editeur"] = jeton;
+        });
+
+        Assert.Equal(attendu, reponse.Response.StatusCode);
+    }
+
+    [Fact]
+    public async Task Le_manifeste_est_servi_avec_son_type()
+    {
+        var reponse = await Client().GetAsync("/manifest.webmanifest");
+
+        Assert.Equal("application/manifest+json", reponse.Content.Headers.ContentType?.MediaType);
+    }
+
     [Theory]
     [InlineData("GET", "/api/boutons")]
+    [InlineData("GET", "/api/capteurs")]
     [InlineData("GET", "/api/evenements")]
     [InlineData("POST", "/api/actions/test")]
     public async Task Un_appareil_non_appaire_est_refuse(string methode, string chemin)
