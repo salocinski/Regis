@@ -31,6 +31,12 @@ var serveurReel = false;
 builder.WebHost.ConfigureKestrel(k =>
 {
     serveurReel = true;
+    // Jamais en administrateur : des fichiers modifiables sans droits (regis.json, adb) en hériteraient.
+    if (Environment.IsPrivilegedProcess)
+    {
+        Console.Error.WriteLine("Regis refuse de démarrer en administrateur : relancez-le depuis un PowerShell normal.");
+        Environment.Exit(1);
+    }
     var certificat = Certificats.ChargerOuCreer(dossier, Certificats.AdressesLocales());
     k.Limits.MaxRequestBodySize = 4096;
     // --ecoute 127.0.0.1 : limite l'écoute à une adresse (essais sur le PC seul).
@@ -255,7 +261,7 @@ app.Lifetime.ApplicationStarted.Register(() =>
     var adb = builder.Configuration["adb"] ?? Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Android", "Sdk", "platform-tools", "adb.exe");
     var hote = builder.Configuration["ecoute"] ?? adresses.FirstOrDefault()?.ToString();
-    if (serveurReel && hote is not null && File.Exists(adb))
+    if (serveurReel && hote is not null && Path.IsPathFullyQualified(adb) && File.Exists(adb))
     {
         Console.WriteLine("Branchement USB surveillé : la page s'ouvrira sur le téléphone.");
         _ = TelephoneUsb.Surveiller(adb, $"https://{hote}:{port}", app.Logger, app.Lifetime.ApplicationStopping);
