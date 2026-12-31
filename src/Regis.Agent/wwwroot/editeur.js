@@ -3,6 +3,9 @@
 // Éditeur de regis.json, utilisable seulement depuis le PC avec l'adresse affichée dans la console.
 (() => {
   const jeton = location.hash.slice(1);
+  // Le jeton ne reste ni dans la barre d'adresse ni dans l'historique ; une nouvelle adresse collée recharge la page.
+  history.replaceState(null, "", location.pathname);
+  addEventListener("hashchange", () => location.reload());
   const message = document.getElementById("message");
   const boutons = document.getElementById("boutons");
   const pages = document.getElementById("pages");

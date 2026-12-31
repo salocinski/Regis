@@ -21,8 +21,10 @@ public sealed class CapteursTests
     public async Task Les_mesures_de_Windows_sont_lues()
     {
         var capteurs = new CapteursWindows();
-        await capteurs.Lire();
-        await Task.Delay(300);
+        var premiere = capteurs.Lire();
+        Assert.Same(premiere, capteurs.Lire()); // Demandes rapprochées : une seule mesure.
+        await premiere;
+        await Task.Delay(1100);
         var mesures = await capteurs.Lire();
 
         Assert.InRange(mesures.Cpu!.Value, 0, 100);

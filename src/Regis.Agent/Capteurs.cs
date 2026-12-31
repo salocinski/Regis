@@ -21,7 +21,21 @@ public sealed class CapteursWindows : ICapteurs
     private readonly Lock _verrou = new();
     private (long Inactif, long Total) _avant;
 
-    public async Task<Mesures> Lire()
+    private Task<Mesures>? _derniere;
+    private long _quand;
+
+    // Une mesure par seconde au plus, partagée : des requêtes en boucle ne multiplient pas les nvidia-smi.
+    public Task<Mesures> Lire()
+    {
+        lock (_verrou)
+        {
+            if (_derniere is null || (_derniere.IsCompleted && Environment.TickCount64 - _quand >= 1000))
+                (_derniere, _quand) = (Mesurer(), Environment.TickCount64);
+            return _derniere;
+        }
+    }
+
+    private async Task<Mesures> Mesurer()
     {
         var (gpu, temperature) = AnalyserGpu(await InterrogerGpu());
         return new(Cpu(), Ram(), gpu, temperature, TemperatureCpu());

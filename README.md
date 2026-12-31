@@ -30,7 +30,7 @@ Dans un PowerShell **administrateur** (le réseau Wi-Fi doit être en profil « 
 New-NetFirewallRule -DisplayName "Regis" -Direction Inbound -Protocol TCP -LocalPort 8443 -RemoteAddress LocalSubnet -Profile Private -Action Allow
 ```
 
-Faire cette commande avant le premier lancement. Si Windows affiche quand même une alerte, ne pas autoriser les réseaux publics. Une alerte annulée par le passé laisse une règle de blocage qui l'emporte : la supprimer dans « Pare-feu Windows avec fonctions avancées ».
+Faire cette commande avant le premier lancement. L'agent, lui, se lance depuis un PowerShell **normal** : il refuse de démarrer en administrateur. Si Windows affiche quand même une alerte, ne pas autoriser les réseaux publics. Une alerte annulée par le passé laisse une règle de blocage qui l'emporte : la supprimer dans « Pare-feu Windows avec fonctions avancées ».
 
 Réserver de préférence une adresse IP fixe au PC dans la box (réservation DHCP).
 
@@ -124,7 +124,7 @@ Pour que les modifications du code s'appliquent seules, lancer `dotnet watch --p
 
 ### Ouverture au branchement USB (facultatif)
 
-Décompresser les [platform-tools d'Android](https://developer.android.com/tools/releases/platform-tools) pour obtenir `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe` (ou indiquer `--adb <chemin>`), activer le débogage USB sur le téléphone et autoriser ce PC. Au branchement, la page s'ouvre sur le téléphone (déverrouillé), toujours par le Wi-Fi. Le débogage USB donne au PC autorisé un large contrôle du téléphone.
+Décompresser les [platform-tools d'Android](https://developer.android.com/tools/releases/platform-tools) pour obtenir `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe` (ou indiquer `--adb <chemin complet>`), activer le débogage USB sur le téléphone et autoriser ce PC. Au branchement, la page s'ouvre sur le téléphone (déverrouillé), toujours par le Wi-Fi. Le débogage USB donne au PC autorisé un large contrôle du téléphone.
 
 L'écran reste allumé tant que Regis est affiché, avec l'heure sur l'accueil.
 
